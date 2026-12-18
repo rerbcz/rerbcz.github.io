@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>영업의 모든 것 — 김단장 세일즈 아카데미 실전편</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /*
+   * Three distinct visual concepts considered:
+   * 1. Navy & Gold Masterclass Editorial (Deep midnight navy #07182E + warm ivory paper #F7F1E2/#FFFDF6 + brushed gold #C9A45C)
+   * 2. All-black high-tech SaaS dark mode (#09090B + electric cyan #06B6D4)
+   * 3. Warm terracotta & linen notebook (#FBF7F0 + #C2410C)
+   *
+   * Chosen: Concept 1 — Editorial Navy & Ivory Gold Masterclass.
+   * Alternating deep navy authority sections with crisp ivory/paper reading sections gives magazine-grade hierarchy,
+   * effortless scannability, and unmistakable prestige for Kim Danjang's 19-year sales academy.
+   * Ground: #051020 outer stage with centered 560px editorial column, sticky bottom conversion bar, safe-area padding.
+   */
+
+  :root {
+    --navy: #07182E;
+    --navy2: #0D2647;
+    --navy3: #133562;
+    --ivory: #F7F1E2;
+    --paper: #FFFDF7;
+    --ink: #142136;
+    --muted: #58647A;
+    --line: #E3D8C1;
+    --gold: #C8A04E;
+    --gold-bright: #E6C77E;
+    --red: #B8292F;
+    --cta-start: #E11D48;
+    --cta-end: #BE123C;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: #040D1B;
+  }
+
+  body {
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: radial-gradient(960px 480px at 50% -100px, #173761 0%, transparent 65%), #040D1B;
+    color: var(--ink);
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .serif {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 560px;
+    background: var(--paper);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.55);
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  section {
+    padding: 52px 22px;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+
+  .sec-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+  }
+
+  .sec-lead {
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background:
+      radial-gradient(560px 320px at 50% -40px, rgba(200, 160, 78, 0.24), transparent 65%),
+      linear-gradient(180deg, var(--navy2) 0%, var(--navy) 85%);
+    color: var(--ivory);
+    text-align: center;
+    padding: 28px 20px 0;
+    position: relative;
+  }
+
+  .hero-frame {
+    position: relative;
+    border: 1px solid rgba(200, 160, 78, 0.42);
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    padding: 26px 16px 0;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    background: rgba(200, 160, 78, 0.12);
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .hero h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 18px;
+    color: #E2E8F0;
+  }
+
+  .hero h1 .big {
+    display: block;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.18;
+    color: #FFFFFF;
+    margin-top: 4px;
+  }
+
+  .hero h1 .big em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: #CBD5E1;
+    margin-top: 12px;
+    line-height: 1.55;
+  }
+
+  .hero-sub b {
+    color: #FFFFFF;
+  }
+
+  .hero-poster {
+    margin: 22px auto 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(230, 199, 126, 0.35);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .laurels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .laurel {
+    border-top: 1px solid rgba(200, 160, 78, 0.5);
+    border-bottom: 1px solid rgba(200, 160, 78, 0.5);
+    padding: 12px 4px;
+  }
+
+  .laurel .num {
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--gold-bright);
+    line-height: 1.15;
+  }
+
+  .laurel .lab {
+    font-size: 11.5px;
+    color: #CBD5E1;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* HERO PRICE CARD */
+  .price-card {
+    margin: 26px -16px 0;
+    background: var(--ivory);
+    color: var(--ink);
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 26px;
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.32);
+  }
+
+  .stars {
+    color: #D99B16;
+    letter-spacing: 2px;
+    font-size: 16px;
+  }
+
+  .rating-line {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 4px;
+  }
+
+  .rating-line span {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .discount-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .tag-red {
+    display: inline-block;
+    background: var(--red);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  .old-price {
+    font-size: 13.5px;
+    color: var(--muted);
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .price-row .per {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .price-row .won {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+
+  .price-row .won small {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--cta-start) 0%, var(--cta-end) 100%);
+    box-shadow: 0 10px 24px rgba(190, 18, 60, 0.34);
+  }
+
+  .cta-btn.gold {
+    background: linear-gradient(135deg, #D8A74A 0%, #B37E22 100%);
+    box-shadow: 0 10px 24px rgba(179, 126, 34, 0.36);
+  }
+
+  .cta-btn:active {
+    transform: scale(0.985);
+  }
+
+  .timer-strip {
+    margin-top: 14px;
+    background: var(--navy);
+    color: var(--ivory);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .timer-strip .clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+  }
+
+  /* STATS SECTION (IVORY) */
+  .stats-sec {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .stat-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 12px;
+    text-align: center;
+  }
+
+  .stat-box .n {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .stat-box .n small {
+    font-size: 15px;
+    color: var(--gold);
+  }
+
+  .stat-box .l {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  /* PAIN SECTION (NAVY) */
+  .pain-sec {
+    background: var(--navy);
+    color: var(--ivory);
+  }
+
+  .pain-sec .sec-title em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  .pain-sec .sec-lead {
+    color: #CBD5E1;
+  }
+
+  .pain-list {
+    list-style: none;
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(200, 160, 78, 0.28);
+    border-radius: 13px;
+    padding: 15px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .pain-list .x {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    margin-top: 1px;
+  }
+
+  .pain-turn {
+    margin-top: 28px;
+    text-align: center;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .pain-turn em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  /* SHIFT & 4 SYSTEMS (PAPER) */
+  .shift-sec {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shift-sec .sec-title em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .vs-card {
+    border-radius: 14px;
+    padding: 16px 13px;
+  }
+
+  .vs-card.old {
+    background: #EFE9DA;
+    color: #5E5646;
+  }
+
+  .vs-card.new {
+    background: var(--navy);
+    color: var(--ivory);
+    box-shadow: 0 12px 26px rgba(7, 24, 46, 0.22);
+  }
+
+  .vs-card h3 {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .vs-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .vs-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .vs-card.old li::before {
+    content: "✕";
+    color: var(--red);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .vs-card.new li::before {
+    content: "✓";
+    color: var(--gold-bright);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .sys-title {
+    margin-top: 34px;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--navy);
+  }
+
+  .sys-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .sys-card {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 15px 13px;
+  }
+
+  .sys-card .code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .sys-card h4 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-top: 3px;
+  }
+
+  .sys-card p {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  .refund-box {
+    margin-top: 18px;
+    background: linear-gradient(135deg, var(--navy2), var(--navy));
+    color: var(--ivory);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .refund-box strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold-bright);
+  }
+
+  .refund-box p {
+    font-size: 13px;
+    color: #CBD5E1;
+    margin-top: 5px;
+  }
+
+  /* INSTRUCTOR & BOOKS (IVORY) */
+  .inst-sec {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inst-sec .sec-lead {
+    color: var(--muted);
+  }
+
+  .cred-card {
+    margin-top: 24px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .cred-head {
+    background: linear-gradient(135deg, var(--navy2), var(--navy));
+    color: var(--ivory);
+    padding: 22px 18px;
+    text-align: center;
+  }
+
+  .cred-head .name {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 25px;
+    font-weight: 900;
+  }
+
+  .cred-head .name span {
+    color: var(--gold-bright);
+  }
+
+  .cred-head .role {
+    font-size: 13.5px;
+    color: #CBD5E1;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .cred-card ul {
+    list-style: none;
+    padding: 8px 18px 14px;
+  }
+
+  .cred-card li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cred-card li:last-child {
+    border-bottom: none;
+  }
+
+  .cred-card li::before {
+    content: "◆";
+    color: var(--gold);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .book-card {
+    background: var(--navy);
+    color: var(--ivory);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px 12px 12px 6px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 110px;
+  }
+
+  .book-card .t {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .book-card .a {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-top: 10px;
+  }
+
+  /* REVIEWS & MISSION PROOF (NAVY) */
+  .proof-sec {
+    background: linear-gradient(180deg, var(--navy2), var(--navy));
+    color: var(--ivory);
+  }
+
+  .proof-sec .sec-lead {
+    color: #CBD5E1;
+  }
+
+  .mission-frame {
+    margin-top: 22px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid rgba(200, 160, 78, 0.45);
+  }
+
+  .mission-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .review-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .review-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(200, 160, 78, 0.25);
+    border-radius: 14px;
+    padding: 15px 16px;
+  }
+
+  .review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .review-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .review-stars {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .review-text {
+    font-size: 13.5px;
+    color: #E2E8F0;
+    line-height: 1.55;
+  }
+
+  /* CURRICULUM 48 (PAPER) */
+  .curr-sec {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .curr-sec .sec-lead {
+    color: var(--muted);
+  }
+
+  .acc {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .acc-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ivory);
+    overflow: hidden;
+  }
+
+  .acc-btn {
+    width: 100%;
+    min-height: 58px;
+    background: none;
+    border: none;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .acc-btn .t {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .acc-btn .t small {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  .acc-btn .chev {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    transition: transform 0.25s ease;
+  }
+
+  .acc-item.open .chev {
+    transform: rotate(180deg);
+  }
+
+  .acc-body {
+    display: none;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    padding: 8px 16px 14px;
+  }
+
+  .acc-item.open .acc-body {
+    display: block;
+  }
+
+  .lec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(20, 33, 54, 0.06);
+    font-size: 13px;
+  }
+
+  .lec-row:last-child {
+    border-bottom: none;
+  }
+
+  .lec-name {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .lec-name strong {
+    color: var(--navy3);
+    font-weight: 800;
+    margin-right: 6px;
+  }
+
+  .lec-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* WHO & BENEFITS (NAVY) */
+  .who-sec {
+    background: var(--navy);
+    color: var(--ivory);
+  }
+
+  .who-sec .sec-title em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  .who-list {
+    list-style: none;
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .who-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(200, 160, 78, 0.28);
+    border-radius: 13px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .who-list .ck {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .free-box {
+    margin-top: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(200, 160, 78, 0.45);
+    border-radius: 16px;
+    padding: 22px 18px;
+    text-align: center;
+  }
+
+  .free-box .tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .free-box h3 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-top: 10px;
+  }
+
+  .free-box p {
+    font-size: 13.5px;
+    color: #CBD5E1;
+    margin-top: 6px;
+  }
+
+  .free-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 14px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    background: var(--ivory);
+    color: var(--navy);
+    font-size: 14.5px;
+    font-weight: 900;
+    text-decoration: none;
+  }
+
+  /* FINAL CTA (IVORY) */
+  .final-sec {
+    background: var(--ivory);
+    text-align: center;
+  }
+
+  .final-sec .sec-title em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  .final-sec .sec-lead {
+    color: var(--muted);
+  }
+
+  .final-card {
+    margin-top: 24px;
+    background: var(--paper);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 24px 18px;
+    box-shadow: 0 14px 36px rgba(7, 24, 46, 0.1);
+  }
+
+  .final-card .course {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .final-card .course small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .spec-list {
+    list-style: none;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .spec-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .spec-list li span:first-child {
+    color: var(--muted);
+  }
+
+  .spec-list li span:last-child {
+    color: var(--navy);
+    font-weight: 900;
+  }
+
+  footer {
+    background: var(--navy);
+    color: #94A3B8;
+    text-align: center;
+    padding: 28px 20px 36px;
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  footer b {
+    color: var(--ivory);
+  }
+
+  /* STICKY BAR */
+  .sticky {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 560px;
+    z-index: 50;
+    background: rgba(7, 24, 46, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(200, 160, 78, 0.45);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sticky .p {
+    flex-shrink: 0;
+    color: var(--ivory);
+    line-height: 1.25;
+  }
+
+  .sticky .p .a {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold-bright);
+  }
+
+  .sticky .p .b {
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .sticky .p .b small {
+    font-size: 11.5px;
+    color: #CBD5E1;
+    font-weight: 600;
+  }
+
+  .sticky a {
+    flex: 1;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--cta-start) 0%, var(--cta-end) 100%);
+    box-shadow: 0 6px 18px rgba(190, 18, 60, 0.38);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. HERO -->
+  <header class="hero">
+    <div class="hero-frame">
+      <span class="hero-badge">600명 조직 총괄 · 19년 현장 세일즈</span>
+      <h1>현장에서 검증된<span class="big">영업의 <em>모든 것</em></span></h1>
+      <p class="hero-sub">잘 파는 체질로 만들어주는<br><b>세일즈 아카데미 실전편 (48강)</b></p>
+
+      <div class="hero-poster">
+        <img src="hero.png" alt="김단장 영업의 모든 것 메인 포스터">
+      </div>
+
+      <div class="laurels">
+        <div class="laurel">
+          <div class="num">19년</div>
+          <div class="lab">현장 세일즈</div>
+        </div>
+        <div class="laurel">
+          <div class="num">600명</div>
+          <div class="lab">조직 총괄 운영</div>
+        </div>
+        <div class="laurel">
+          <div class="num">3,890만</div>
+          <div class="lab">유튜브 누적 조회</div>
+        </div>
+      </div>
+
+      <div class="price-card">
+        <div class="stars" aria-label="평점 4.9">★★★★★</div>
+        <div class="rating-line">평점 4.9 <span>(리뷰 327개) · 수강생 1,942명</span></div>
+
+        <div class="discount-row">
+          <span class="tag-red">1차 얼리버드 79% 할인</span>
+          <span class="old-price">정가 월 120,000원</span>
+        </div>
+
+        <div class="price-row">
+          <span class="per">월</span>
+          <span class="won">24,834<small>원</small></span>
+        </div>
+        <p class="price-note">12개월 수강 · PDF 자료 10종 + 전자책 무료 증정</p>
+
+        <a class="cta-btn" href="https://classu.co.kr/me/7372" target="_blank" rel="noopener noreferrer">
+          클래스유에서 수강 신청하기 →
+        </a>
+
+        <div class="timer-strip">
+          <span>1차 혜택 마감까지</span>
+          <span class="clock" id="countdown">04:29:15</span>
+          <span>· 잔여 9자리</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. NUMBERS -->
+  <section class="stats-sec">
+    <div class="center"><span class="eyebrow">숫자로 보는 강의</span></div>
+    <h2 class="sec-title center">말이 아니라,<br>숫자로 증명합니다</h2>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="n" data-count="1942">1,942</div>
+        <div class="l">누적 수강생 (명)</div>
+      </div>
+      <div class="stat-box">
+        <div class="n">4.9<small> / 5.0</small></div>
+        <div class="l">실제 수강 평점</div>
+      </div>
+      <div class="stat-box">
+        <div class="n" data-count="1167">1,167</div>
+        <div class="l">수강생 미션 완료</div>
+      </div>
+      <div class="stat-box">
+        <div class="n" data-count="48">48</div>
+        <div class="l">실전 강의 (12개월)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PAIN -->
+  <section class="pain-sec">
+    <div class="center"><span class="eyebrow">혹시, 이런 고민</span></div>
+    <h2 class="sec-title center">열심히 하는데,<br>왜 실적은 <em>그대로</em>일까요?</h2>
+    <p class="sec-lead center">노력이 부족한 게 아닙니다.<br>‘되는 시스템’이 없을 뿐입니다.</p>
+
+    <ul class="pain-list">
+      <li><span class="x">✕</span>하루 종일 바쁘게 뛰는데,<br>계약으로 이어지는 상담이 적다</li>
+      <li><span class="x">✕</span>이번 달은 잘되고 다음 달은 무너지는,<br>실적 기복이 심하다</li>
+      <li><span class="x">✕</span>지인 영업이 끝나면<br>만날 사람이 없어 막막하다</li>
+      <li><span class="x">✕</span>상담은 열심히 하는데,<br>마지막 클로징에서 자꾸 놓친다</li>
+      <li><span class="x">✕</span>고객 관리를 어떻게 쌓아야<br>소개로 돌아오는지 모르겠다</li>
+    </ul>
+
+    <p class="pain-turn">영업은 재능이 아니라 <em>체질</em>입니다.<br>체질은 시스템으로 만들 수 있습니다.</p>
+  </section>
+
+  <!-- 4. SHIFT & 4 CORE SYSTEMS -->
+  <section class="shift-sec">
+    <div class="center"><span class="eyebrow">관점의 전환</span></div>
+    <h2 class="sec-title center">잘 파는 사람은<br>다르게 <em>움직입니다</em></h2>
+
+    <div class="vs-grid">
+      <div class="vs-card old">
+        <h3>기복이 심한 영업</h3>
+        <ul>
+          <li><span>그날 기분과<br>운에 맡긴다</span></li>
+          <li><span>만날 사람이<br>없으면 멈춘다</span></li>
+          <li><span>상담이 끝나면<br>고객도 끝난다</span></li>
+          <li><span>무작정 버티는 것<br>외엔 방법이 없다</span></li>
+        </ul>
+      </div>
+      <div class="vs-card new">
+        <h3>잘 파는 체질의 영업</h3>
+        <ul>
+          <li><span>루틴이 하루를<br>자동으로 굴린다</span></li>
+          <li><span>소개·SNS로<br>고객이 쌓인다</span></li>
+          <li><span>고객관리가<br>누적 성과가 된다</span></li>
+          <li><span>상담부터 클로징까지<br>공식이 있다</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sys-title">김단장 4대 핵심 시스템</h3>
+    <div class="sys-grid">
+      <div class="sys-card">
+        <div class="code">SYSTEM 01</div>
+        <h4>스케줄러</h4>
+        <p>상위 1%의 빈틈없는<br>하루 시간·동선 설계</p>
+      </div>
+      <div class="sys-card">
+        <div class="code">SYSTEM 02</div>
+        <h4>생명수</h4>
+        <p>지치지 않고 매일 움직이는<br>활동량 관리 엔진</p>
+      </div>
+      <div class="sys-card">
+        <div class="code">SYSTEM 03</div>
+        <h4>맵북</h4>
+        <p>고객 니즈와 다음 액션이<br>한눈에 보이는 나침반</p>
+      </div>
+      <div class="sys-card">
+        <div class="code">SYSTEM 04</div>
+        <h4>소개영업</h4>
+        <p>한 번 만난 고객이<br>다음 고객을 부르는 구조</p>
+      </div>
+    </div>
+
+    <div class="refund-box">
+      <strong>90일 실천 후 월 1,000만 원 미달성 시<br>100% 전액 환불</strong>
+      <p>4가지 시스템을 90일간 빠짐없이 실천하고도<br>성과가 없다면 전액 돌려드립니다.</p>
+    </div>
+  </section>
+
+  <!-- 5. INSTRUCTOR & BOOKS -->
+  <section class="inst-sec">
+    <div class="center"><span class="eyebrow">강사 소개</span></div>
+    <h2 class="sec-title center">19년, 현장을 떠나지 않은<br>총괄사업단장의 강의</h2>
+    <p class="sec-lead center">이론이 아니라, 지금도 600명 조직을 이끄는<br>현직 리더가 직접 전하는 실전 노하우입니다.</p>
+
+    <div class="cred-card">
+      <div class="cred-head">
+        <div class="name">김단장 <span>(김형준)</span></div>
+        <div class="role">현대홈쇼핑GA KD부문 총괄사업단장 · 19년차</div>
+      </div>
+      <ul>
+        <li><span>600명 조직 현직 총괄사업단장<br>(영업 19년 · 관리자 16년차)</span></li>
+        <li><span>유튜브 ‘김단장’ 9.8만 · 인스타 5.4만<br>(유튜브 누적 조회 3,890만 회)</span></li>
+        <li><span>영업·리더십 저서 3권 출간</span></li>
+        <li><span>클래스유 수강생 1,942명<br>평점 4.9 (리뷰 327개)</span></li>
+      </ul>
+    </div>
+
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="t">평범하게 태어나<br>특별하게 사는 삶</div>
+        <div class="a">김형준 저</div>
+      </div>
+      <div class="book-card">
+        <div class="t">상위 1%의<br>압도적 대화법</div>
+        <div class="a">김형준 저</div>
+      </div>
+      <div class="book-card">
+        <div class="t">부의<br>퀀텀점프</div>
+        <div class="a">김형준 저</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REVIEWS & MISSION PROOF -->
+  <section class="proof-sec">
+    <div class="center"><span class="eyebrow">수강생 증명</span></div>
+    <h2 class="sec-title center">1,942명의 선택,<br>1,167건의 미션 인증</h2>
+    <p class="sec-lead center">듣고 끝나는 강의가 아니라, 매일 미션을 실천하며<br>실제 변화를 만들어낸 수강생들의 기록입니다.</p>
+
+    <div class="mission-frame">
+      <img src="mission.png" alt="클래스유 수강생 미션 완료 인증">
+    </div>
+
+    <div class="review-list">
+      <div class="review-card">
+        <div class="review-head">
+          <span class="review-name">장현우 님 · 수강중</span>
+          <span class="review-stars">★★★★★ 5.0</span>
+        </div>
+        <p class="review-text">“단장님의 노하우가 녹아 있는 영업의 공략집입니다.<br>1회독이 끝난 지금, 감이 아니라 사실로 목표를 이룰 수 있다는 확신이 생겼습니다.<br>미션 하나하나 수행하며 2번, 3번 반복 수강합니다.”</p>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="review-name">변미영 님 · 수강중</span>
+          <span class="review-stars">★★★★★ 5.0</span>
+        </div>
+        <p class="review-text">“정도영업과 시간관리, 고객유치·관리 뭐 하나 빠지지 않습니다.<br>알려주신 팁을 절반만 내 것으로 만들어도 지금보다 10배는 성장할 명품 클래스입니다.”</p>
+      </div>
+      <div class="review-card">
+        <div class="review-head">
+          <span class="review-name">신혜정 님 · 수강중</span>
+          <span class="review-stars">★★★★★ 5.0</span>
+        </div>
+        <p class="review-text">“스스로 할 수 있는 시스템을 배웠고,<br>영업에서 성공할 수 있다는 용기와 희망을 선물처럼 받았습니다.<br>단점이 없는 것이 단점이에요.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FULL 48-LECTURE CURRICULUM -->
+  <section class="curr-sec">
+    <div class="center"><span class="eyebrow">전체 커리큘럼</span></div>
+    <h2 class="sec-title center">총 48강 실전 노하우,<br>빠짐없이 담았습니다</h2>
+    <p class="sec-lead center">총 4시간 18분 · 눌러서 전체 강의를 확인해 보세요.</p>
+
+    <div class="acc">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+          <span class="t"><small>PART 1 · OT ~ 9강</small>0에서 600만 원 만들기 — 4대 핵심 시스템</span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-body">
+          <div class="lec-row"><span class="lec-name"><strong>OT</strong>월급 130만원 받던 직장인이 월 1억을 달성한 이유</span><span class="lec-time">00:57</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>1강</strong>상위 1%의 시간관리 법칙</span><span class="lec-time">14:23</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>2강</strong>세일즈 프로세스 7단계</span><span class="lec-time">08:18</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>3강</strong>1차 미팅 프로세스</span><span class="lec-time">06:36</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>4강</strong>시스템 1, 영업의 계획 ‘스케줄러’</span><span class="lec-time">09:45</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>5강</strong>시스템 2, 영업의 수각 ‘생명수’</span><span class="lec-time">12:51</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>6강</strong>시스템 3, 영업의 나침반 ‘맵북’</span><span class="lec-time">11:01</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>7강</strong>시스템 4, 영업의 정석 ‘소개영업’</span><span class="lec-time">18:06</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>8강</strong>영업은 오징어 게임이다</span><span class="lec-time">05:10</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>9강</strong>‘아새끼’가 답이다</span><span class="lec-time">09:37</span></div>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+          <span class="t"><small>PART 2 · 10강 ~ 26강</small>미팅·클로징·거절 극복 실전 기술</span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-body">
+          <div class="lec-row"><span class="lec-name"><strong>10강</strong>디지로그 노하우</span><span class="lec-time">04:38</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>11강</strong>전화하기 싫을 때 노하우</span><span class="lec-time">02:57</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>12강</strong>전화 안 받을 때 대처법</span><span class="lec-time">04:25</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>13강</strong>약속 안 깨지게 하는 법</span><span class="lec-time">02:20</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>14강</strong>당일에 미팅약속 잡는 법</span><span class="lec-time">04:49</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>15강</strong>미팅 후에 좋은 인상 남기는 법</span><span class="lec-time">02:22</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>16강</strong>첫인상 올인하는 법</span><span class="lec-time">05:00</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>17강</strong>최고의 아이스 브레이킹</span><span class="lec-time">03:04</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>18강</strong>펜 활용법</span><span class="lec-time">02:11</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>19강</strong>구, 장, 신, 공 법칙</span><span class="lec-time">02:18</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>20강</strong>설문지의 중요성</span><span class="lec-time">02:15</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>21강</strong>파워 클로징 기법</span><span class="lec-time">07:13</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>22강</strong>거절을 이겨내는 법</span><span class="lec-time">03:40</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>23강</strong>고객 관리 비법</span><span class="lec-time">05:56</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>24강</strong>면장갑으로 고객 감동시키는 법</span><span class="lec-time">03:29</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>25강</strong>명절 활용법</span><span class="lec-time">02:31</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>26강</strong>계약 취소 문의 시 해결법</span><span class="lec-time">03:49</span></div>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+          <span class="t"><small>PART 3 · 27강 ~ 47강</small>1,000만 원 돌파 · SNS·지인·마인드셋</span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-body">
+          <div class="lec-row"><span class="lec-name"><strong>27강</strong>키맨 만드는 법</span><span class="lec-time">03:12</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>28강</strong>있지도 않은 개인비서 활용법</span><span class="lec-time">01:29</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>29강</strong>운전하면서 꼭 해야 하는 3가지</span><span class="lec-time">03:04</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>30강</strong>333 법칙</span><span class="lec-time">02:34</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>31강</strong>소심한 사람도 잘할 수 있을까</span><span class="lec-time">02:02</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>32강</strong>심리학을 공부해야 하는 이유</span><span class="lec-time">03:04</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>33강</strong>성공을 위해 필요한 확신 3가지</span><span class="lec-time">02:30</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>34강</strong>타율을 높여라</span><span class="lec-time">02:36</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>35강</strong>처음 3개월의 중요성</span><span class="lec-time">02:46</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>36강</strong>내부영업의 무서움</span><span class="lec-time">03:21</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>37강</strong>지인영업 잘하는 법</span><span class="lec-time">03:01</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>38강</strong>리크루트를 해야 하는 이유</span><span class="lec-time">02:31</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>39강</strong>카카오톡 활용법</span><span class="lec-time">04:37</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>40강</strong>SNS 에티켓</span><span class="lec-time">01:38</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>41강</strong>인스타그램 똑바로 하는 법</span><span class="lec-time">04:04</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>42강</strong>인스타그램으로 돈 버는 법</span><span class="lec-time">23:32</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>43강</strong>3W가 답이다</span><span class="lec-time">10:40</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>44강</strong>진심은 통하는 법</span><span class="lec-time">07:25</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>45강</strong>척의 중요성</span><span class="lec-time">08:38</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>46강</strong>인생을 바꿔줄 확언</span><span class="lec-time">02:57</span></div>
+          <div class="lec-row"><span class="lec-name"><strong>47강</strong>마치며 – 죽기로 딱 1년만</span><span class="lec-time">03:02</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. WHO & FREE GIFT -->
+  <section class="who-sec">
+    <div class="center"><span class="eyebrow">추천 대상</span></div>
+    <h2 class="sec-title center">이런 분께 <em>필요한</em><br>강의입니다</h2>
+
+    <ul class="who-list">
+      <li><span class="ck">✓</span>영업을 이제 막 시작한 초보 영업인</li>
+      <li><span class="ck">✓</span>활동량은 많은데 실적이 따라오지 않는 분</li>
+      <li><span class="ck">✓</span>달마다 흔들리는 실적 기복을 줄이고 싶은 분</li>
+      <li><span class="ck">✓</span>지인 영업을 넘어 새 고객을 확보하려는 분</li>
+    </ul>
+
+    <div class="free-box">
+      <span class="tag">먼저 가볍게 보고 싶다면</span>
+      <h3>영업·리더십 요약집 + 절판 저서<br>PDF 3종 무료 받기</h3>
+      <p>본 강의 전에 김단장의 핵심 노하우를 먼저 받아 보세요.</p>
+      <a class="free-btn" href="https://tally.so/r/X5GqOd" target="_blank" rel="noopener noreferrer">무료 PDF 3종 신청하기 →</a>
+    </div>
+  </section>
+
+  <!-- 9. FINAL BOTTOM CTA -->
+  <section class="final-sec">
+    <div class="center"><span class="eyebrow">지금 시작하기</span></div>
+    <h2 class="sec-title center">1년 뒤의 실적은<br>오늘의 <em>선택</em>이 만듭니다</h2>
+    <p class="sec-lead center">19년의 현장 노하우를,<br>하루 한 강의씩 내 것으로 만들어 보세요.</p>
+
+    <div class="final-card">
+      <div class="course">
+        영업의 모든 것
+        <small>잘 파는 체질로 만들어주는 세일즈 아카데미 실전편 · 김단장</small>
+      </div>
+
+      <ul class="spec-list">
+        <li><span>전체 강의</span><span>총 48강 (4시간 18분)</span></li>
+        <li><span>수강 기간</span><span>12개월 무제한</span></li>
+        <li><span>실무 자료</span><span>PDF 10종 + 전자책 무료 증정</span></li>
+        <li><span>평점 · 수강생</span><span>★ 4.9 · 1,942명</span></li>
+      </ul>
+
+      <div class="discount-row" style="margin-top:20px">
+        <span class="tag-red">1차 얼리버드 79% 할인</span>
+        <span class="old-price">정가 월 120,000원</span>
+      </div>
+
+      <div class="price-row">
+        <span class="per">월</span>
+        <span class="won">24,834<small>원</small></span>
+      </div>
+      <p class="price-note">결제와 수강은 클래스유 공식 페이지에서<br>안전하게 진행됩니다</p>
+
+      <a class="cta-btn gold" href="https://classu.co.kr/me/7372" target="_blank" rel="noopener noreferrer">
+        클래스유에서 지금 바로 수강 신청하기 →
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <b>영업의 모든 것</b> · 김단장(김형준)<br>
+    현대홈쇼핑GA 총괄사업단장 · 19년차 · 600명 조직<br>
+    클래스유 공식 수강 페이지: classu.co.kr/me/7372
+  </footer>
+
+</div>
+
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky">
+  <div class="p">
+    <div class="a">1차 얼리버드 79% 할인</div>
+    <div class="b">월 24,834원 <small>· 12개월</small></div>
+  </div>
+  <a href="https://classu.co.kr/me/7372" target="_blank" rel="noopener noreferrer">클래스유 신청하기 →</a>
+</div>
+
+<script>
+(function () {
+  // Countdown timer
+  var totalSeconds = 4 * 3600 + 29 * 60 + 15;
+  var clockEl = document.getElementById('countdown');
+  function tick() {
+    if (!clockEl) return;
+    var h = Math.floor(totalSeconds / 3600);
+    var m = Math.floor((totalSeconds % 3600) / 60);
+    var s = totalSeconds % 60;
+    clockEl.textContent =
+      String(h).padStart(2, '0') + ':' +
+      String(m).padStart(2, '0') + ':' +
+      String(s).padStart(2, '0');
+    if (totalSeconds > 0) totalSeconds--;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Number count-up
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  var nums = document.querySelectorAll('[data-count]');
+  function run(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.35 });
+    nums.forEach(function (el) { io.observe(el); });
+  } else {
+    nums.forEach(run);
+  }
+})();
+</script>
+</body>
+</html>
