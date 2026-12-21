@@ -76,9 +76,8 @@
   }
   .hero::after{content:"";position:absolute;inset:11px;border:1px solid rgba(216,184,120,.22);pointer-events:none;border-radius:2px}
   .hero > *{position:relative;z-index:1}
-  .tag-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+  .tag-row{display:flex;align-items:center;justify-content:center}
   .tag-mint{display:inline-block;background:var(--mint-grad);color:var(--mint-ink);font-size:12.3px;font-weight:900;border-radius:6px;padding:5px 10px;letter-spacing:-.01em;line-height:1.4}
-  .tag-new{color:var(--gold);font-size:11.2px;font-weight:900;letter-spacing:.14em}
   .tag-tour{margin-top:9px;color:var(--gold);font-size:12.3px;font-weight:800;letter-spacing:.16em}
   .hero h1{margin:15px 0 0;font-weight:900;line-height:1.15;letter-spacing:-.03em}
   .hero .l1{display:block;font-size:clamp(41px,12.2vw,58px);font-weight:900;color:var(--mint)}
@@ -103,8 +102,7 @@
     border:1px solid rgba(203,229,205,.22);border-radius:18px;padding:21px 20px 20px;position:relative;text-align:center;
     box-shadow:0 16px 44px rgba(0,0,0,.42);
   }
-  .apply-card .a-tag{display:inline-block;border:1px solid rgba(216,184,120,.5);color:var(--gold);font-size:12px;font-weight:900;border-radius:6px;padding:4px 11px;letter-spacing:.04em}
-  .apply-card .a-title{font-size:clamp(19px,5.2vw,24px);font-weight:900;color:#fff;margin-top:10px;line-height:1.32;letter-spacing:-.02em}
+  .apply-card .a-title{font-size:clamp(19px,5.2vw,24px);font-weight:900;color:#fff;margin-top:0;line-height:1.32;letter-spacing:-.02em}
   .apply-card .a-title em{font-style:normal;color:var(--mint)}
   .apply-card .cta{margin-top:14px}
   .apply-card .cta-sub{font-size:12.5px;color:var(--muted);margin-top:9px;font-weight:700}
@@ -229,7 +227,6 @@
   <header class="hero" id="top">
     <div class="tag-row">
       <span class="tag-mint">영업인을 위한 AI 실전 세미나</span>
-      <span class="tag-new">NEW 2027</span>
     </div>
     <div class="tag-tour">2027 AI 전국투어</div>
     <h1>
@@ -255,7 +252,6 @@
     </figure>
 
     <div class="apply-card">
-      <span class="a-tag">2027 AI 전국투어</span>
       <div class="a-title">내 도시에서 직접 만나요<br /><em>참가비 전액 무료</em></div>
       <a class="cta" id="heroCta" href="#schedule">일정 확인 · 무료 신청하기 →</a>
       <p class="cta-sub" id="heroCtaSub">선착순 모집 · 정원 마감 시 접수 종료</p>
