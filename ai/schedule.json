@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-12-21T12:00:00+09:00",
+  "sessions": [
+    {
+      "city": "강원",
+      "regionLabel": "강원 원주",
+      "dateLabel": "2027.01.12 (화)",
+      "timeLabel": "14:00 ~ 15:30",
+      "endAt": "2027-01-12T15:30:00+09:00",
+      "venue": "강원 원주시 행구로 201, 3층",
+      "formUrl": "https://forms.gle/gcirUpNSZgQjusCK9",
+      "status": "open"
+    },
+    {
+      "city": "광주",
+      "regionLabel": "광주",
+      "dateLabel": "2027.02.16 (화)",
+      "timeLabel": "14:00 ~ 15:30",
+      "endAt": "2027-02-16T15:30:00+09:00",
+      "venue": "광주 서구 상무대로 761, 3층 (세진빌딩)",
+      "formUrl": "https://forms.gle/pjpeBxmSWPok2YTA9",
+      "sessionNote": "NEW · 나만의 AI비서 활용법(무료) 포함",
+      "status": "open"
+    }
+  ]
+}
