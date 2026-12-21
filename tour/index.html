@@ -517,12 +517,15 @@
   function updateDynamic(open) {
     var heroCta = document.getElementById('heroCta');
     var finalCta = document.getElementById('finalCta');
+    var stickyCta = document.getElementById('stickyCta');
     var sNext = document.getElementById('sNext');
     var heroSub = document.getElementById('heroCtaSub');
+    var stickyScrollLabel = '일정 확인 · 무료 신청하기 →';
 
     if (open.length === 0) {
       setLink(heroCta, '다음 투어 일정 안내 보기 →', '#schedule', false);
       setLink(finalCta, '다음 투어 일정 안내 보기 →', '#schedule', false);
+      setLink(stickyCta, stickyScrollLabel, '#schedule', false);
       if (heroSub) heroSub.textContent = '다음 지역 일정을 준비하고 있습니다';
       sNext.textContent = '일정 준비 중';
       return;
@@ -531,6 +534,7 @@
       var only = open[0];
       setLink(heroCta, (only.city || '') + ' 무료 신청하기 →', only.formUrl || '#schedule', true);
       setLink(finalCta, (only.city || '') + ' 무료 신청하기 →', only.formUrl || '#schedule', true);
+      setLink(stickyCta, (only.city || '') + ' 무료 신청하기 →', only.formUrl || '#schedule', true);
       if (heroSub) heroSub.textContent = '선착순 모집 · 정원 마감 시 접수 종료';
       sNext.textContent = (only.city || '') + ' ' + shortDate(only.dateLabel);
       return;
@@ -540,6 +544,7 @@
     var label = names.join(' · ') + (open.length > 3 ? ' 외' : '') + ' 무료 신청하기 →';
     setLink(heroCta, label, '#schedule', false);
     setLink(finalCta, label, '#schedule', false);
+    setLink(stickyCta, stickyScrollLabel, '#schedule', false);
     if (heroSub) heroSub.textContent = '선착순 모집 · 정원 마감 시 접수 종료';
     sNext.textContent = (open[0].city || '') + ' ' + shortDate(open[0].dateLabel);
   }
