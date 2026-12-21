@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-12-21T11:40:00+09:00",
+  "sessions": [
+    {
+      "city": "서울",
+      "dateLabel": "2027.01.19 (화)",
+      "timeLabel": "14:00 ~ 16:00",
+      "endAt": "2027-01-19T16:00:00+09:00",
+      "venue": "서울 강남구 압구정로 334 한양상가 3층 301호, 302호 도산프라이빗",
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeycLgE92K8Ja6T4DtaS-vLLbYapkzlZjezKtVM-Jj5diAQYw/viewform",
+      "status": "open"
+    },
+    {
+      "city": "부산",
+      "dateLabel": "2027.02.16 (화)",
+      "timeLabel": "14:00 ~ 16:00",
+      "endAt": "2027-02-16T16:00:00+09:00",
+      "venue": "부산 부산진구 중앙대로 627, 신관 7층",
+      "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfKq2NZwuvWJD9niDEfBAu-4Qfq4TpZzh2Rw900pdhnoHCVOw/viewform",
+      "status": "open"
+    },
+    {
+      "city": "창원",
+      "dateLabel": "2026.12.16 (수)",
+      "timeLabel": "14:00 ~ 16:00",
+      "endAt": "2026-12-16T16:00:00+09:00",
+      "venue": "",
+      "formUrl": "",
+      "status": "closed"
+    }
+  ]
+}
