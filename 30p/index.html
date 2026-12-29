@@ -256,7 +256,7 @@ input::placeholder{color:#5B6A80;opacity:1}
 .tab[data-tab="kim"]{color:var(--navy);font-weight:800}
 .tab[data-tab="kim"].is-active{color:var(--gold-ink)}
 /* ---------- 앱처럼 설치 (웹 전용) ---------- */
-.install-row{display:flex;justify-content:flex-end;margin:0 1px 7px}
+.install-row{display:flex;justify-content:flex-end;gap:8px;margin:0 1px 7px}
 .install-pill{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:99px;background:#fff;border:1.5px solid var(--gold-line);color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(15,35,71,.07)}
 .install-pill:active{background:var(--gold-soft)}
 .inst-back{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,26,54,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:instFade .16s ease-out}
@@ -283,6 +283,23 @@ input::placeholder{color:#5B6A80;opacity:1}
 .inst-btn.is-close{background:var(--navy);color:#fff}
 .hub-note .hub-inapp{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--gold-ink);line-height:1.5;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.inst-back,.inst-sheet{animation:none}}
+/* ---------- 항목 내용 수정 (웹 전용) ---------- */
+.edit-pill{background:var(--gold-soft)}
+.edit-pill:active{background:#FBECBF}
+.pt-name{padding:0;background:none;border:0;text-align:left;-webkit-appearance:none;appearance:none;cursor:pointer;border-radius:8px}
+.pt-name:active{color:var(--gold-ink)}
+.edit-sheet{max-height:92vh;max-height:92dvh}
+.edit-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.edit-row{display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1px solid var(--line);border-radius:13px;padding:4px 8px;min-height:52px}
+.edit-row:focus-within{border-color:var(--gold-2);background:#fff}
+.edit-key{flex:none;width:32px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.edit-key b{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--navy)}
+.edit-key span{font-size:10px;font-weight:800;color:var(--gold-ink);white-space:nowrap}
+.edit-input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 9px;font-size:16px;font-weight:700;color:var(--navy);background:#fff}
+.edit-input:focus{border-color:var(--gold-2);outline:none}
+.edit-input::placeholder{font-weight:600;color:#5B6A80}
+.edit-reset{display:block;margin:8px auto 0;padding:8px 12px;font-size:12.5px;font-weight:800;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+.edit-tip{margin:2px 2px 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;text-align:center}
 </style>
 </head>
 <body>
@@ -299,6 +316,7 @@ input::placeholder{color:#5B6A80;opacity:1}
     <!-- ============ 탭 1 : 오늘 ============ -->
     <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
 <div class="install-row" id="install-row">
+        <button type="button" class="install-pill edit-pill" id="edit-open" aria-haspopup="dialog" aria-controls="edit-back">✏️ 항목 수정</button>
         <button type="button" class="install-pill" id="install-open" aria-haspopup="dialog" aria-controls="inst-back">📲 앱처럼 설치</button>
       </div>
       <div class="today-card" id="today-card">
@@ -451,6 +469,33 @@ input::placeholder{color:#5B6A80;opacity:1}
   </div>
 </div>
 
+<!-- 항목 내용 수정 시트 (웹 전용) -->
+<div class="inst-back" id="edit-back" hidden>
+  <div class="inst-sheet edit-sheet" id="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="edit-title" tabindex="-1">
+    <div class="inst-grab" aria-hidden="true"></div>
+    <div class="inst-head">
+      <span class="inst-badge" aria-hidden="true">✏️</span>
+      <div class="inst-titles">
+        <h2 class="inst-title" id="edit-title">항목 내용 수정</h2>
+        <p class="inst-lead" id="edit-lead">배점(5~1점)은 유지되고 내 폰에만 저장돼요</p>
+      </div>
+    </div>
+    <div class="edit-list" id="edit-list">
+      <label class="edit-row"><span class="edit-key"><b>A</b><span>5점</span></span><input class="edit-input" id="edit-A" data-k="A" type="text" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="A 항목 내용" aria-label="A (5점) 항목 내용"></label>
+      <label class="edit-row"><span class="edit-key"><b>B</b><span>4점</span></span><input class="edit-input" id="edit-B" data-k="B" type="text" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="B 항목 내용" aria-label="B (4점) 항목 내용"></label>
+      <label class="edit-row"><span class="edit-key"><b>C</b><span>3점</span></span><input class="edit-input" id="edit-C" data-k="C" type="text" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="C 항목 내용" aria-label="C (3점) 항목 내용"></label>
+      <label class="edit-row"><span class="edit-key"><b>D</b><span>2점</span></span><input class="edit-input" id="edit-D" data-k="D" type="text" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="D 항목 내용" aria-label="D (2점) 항목 내용"></label>
+      <label class="edit-row"><span class="edit-key"><b>E</b><span>1점</span></span><input class="edit-input" id="edit-E" data-k="E" type="text" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="E 항목 내용" aria-label="E (1점) 항목 내용"></label>
+    </div>
+    <div class="inst-actions">
+      <button type="button" class="inst-btn is-copy" id="edit-cancel">취소</button>
+      <button type="button" class="inst-btn is-close" id="edit-save">저장</button>
+    </div>
+    <button type="button" class="edit-reset" id="edit-reset">기본값으로 되돌리기</button>
+    <p class="edit-tip">비운 항목은 저장하면 기본 문구로 돌아가요 · 40자까지</p>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -600,7 +645,7 @@ input::placeholder{color:#5B6A80;opacity:1}
       var c = todaySt.v[it.k] || 0;
       html += '<div class="pt-row' + (c > 0 ? ' has' : '') + '" data-k="' + it.k + '">'
         + '<span class="pt-key"><b>' + it.k + '</b><span>' + it.pts + '점</span></span>'
-        + '<span class="pt-name">' + esc(it.name) + '</span>'
+        + '<button type="button" class="pt-name" title="탭하면 항목 내용을 수정할 수 있어요">' + esc(itemName(it.k)) + '</button>'
         + '<div class="pt-ctrl">'
         + '<button type="button" class="pt-btn pt-step" data-k="' + it.k + '" data-dir="-1" aria-label="' + it.k + ' 기록 줄이기"' + (c <= 0 ? ' disabled' : '') + '>−</button>'
         + '<span class="pt-count" aria-live="polite">' + c + '</span>'
@@ -612,6 +657,7 @@ input::placeholder{color:#5B6A80;opacity:1}
   }
 
   $('#today-items').addEventListener('click', function(e){
+    if(e.target.closest('.pt-name')){ openEditSheet(); return; }
     var btn = e.target.closest('.pt-step');
     if(!btn || btn.disabled) return;
     var k = btn.getAttribute('data-k');
@@ -857,7 +903,7 @@ input::placeholder{color:#5B6A80;opacity:1}
     var deferredPrompt = null, lastFocus = null;
 
     if(isStandalone){
-      if(row) row.hidden = true;
+      if(openBtn) openBtn.hidden = true;
       if(back) back.hidden = true;
     }
     var hubIn = $('#hub-inapp');
@@ -895,6 +941,8 @@ input::placeholder{color:#5B6A80;opacity:1}
     }
     function openSheet(){
       if(isStandalone || !back) return;
+      var eb = $('#edit-back');
+      if(eb && !eb.hidden){ var ec = $('#edit-cancel'); if(ec) ec.click(); }
       buildSteps();
       lastFocus = document.activeElement;
       back.hidden = false;
@@ -966,10 +1014,89 @@ input::placeholder{color:#5B6A80;opacity:1}
       }
     });
     window.addEventListener('appinstalled', function(){
-      if(row) row.hidden = true;
+      if(openBtn) openBtn.hidden = true;
       if(back) back.hidden = true;
     });
   })();
+
+  /* =========================================================
+     항목 내용 수정 (A~E 문구 · 내 폰에만 저장 · 배점 유지)
+     ========================================================= */
+  var ITEM_LABELS_KEY = 'item_labels_v1';
+  var itemLabels = {};
+  function itemDefault(k){
+    for(var ii = 0; ii < PT_ITEMS.length; ii++){ if(PT_ITEMS[ii].k === k) return PT_ITEMS[ii].name; }
+    return '';
+  }
+  function cleanLabel(v){
+    return (typeof v === 'string') ? v.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  }
+  function loadItemLabels(){
+    itemLabels = {};
+    var raw = store.get(ITEM_LABELS_KEY);
+    if(!raw) return;
+    try{
+      var o = JSON.parse(raw);
+      if(Array.isArray(o)){
+        PT_ITEMS.forEach(function(it, i){
+          var v = cleanLabel(o[i]);
+          if(v && v !== it.name) itemLabels[it.k] = v;
+        });
+      } else if(o && typeof o === 'object'){
+        PT_ITEMS.forEach(function(it){
+          var v = cleanLabel(o[it.k]);
+          if(v && v !== it.name) itemLabels[it.k] = v;
+        });
+      }
+    }catch(e){ itemLabels = {}; }
+  }
+  function itemName(k){ return itemLabels[k] || itemDefault(k); }
+  loadItemLabels();
+
+  var editBack = $('#edit-back'), editOpen = $('#edit-open');
+  var editCancel = $('#edit-cancel'), editSave = $('#edit-save'), editReset = $('#edit-reset');
+  var editLastFocus = null;
+  function editInputs(){ return $$('#edit-list .edit-input'); }
+  function openEditSheet(){
+    if(!editBack) return;
+    var ib = $('#inst-back');
+    if(ib && !ib.hidden){ var ic = $('#inst-close'); if(ic) ic.click(); }
+    editInputs().forEach(function(inp){ inp.value = itemName(inp.getAttribute('data-k')); });
+    editLastFocus = document.activeElement;
+    editBack.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try{ editCancel.focus(); }catch(e){}
+  }
+  function closeEditSheet(){
+    if(!editBack || editBack.hidden) return;
+    editBack.hidden = true;
+    document.body.style.overflow = '';
+    if(editLastFocus && typeof editLastFocus.focus === 'function'){ try{ editLastFocus.focus(); }catch(e){} }
+  }
+  function saveEditSheet(){
+    var next = {};
+    editInputs().forEach(function(inp){
+      var k = inp.getAttribute('data-k');
+      var v = cleanLabel(inp.value);
+      if(v && v !== itemDefault(k)) next[k] = v;
+    });
+    itemLabels = next;
+    if(Object.keys(next).length) store.set(ITEM_LABELS_KEY, JSON.stringify(next));
+    else store.del(ITEM_LABELS_KEY);
+    renderToday();
+    closeEditSheet();
+  }
+  if(editOpen) editOpen.addEventListener('click', openEditSheet);
+  if(editCancel) editCancel.addEventListener('click', closeEditSheet);
+  if(editSave) editSave.addEventListener('click', saveEditSheet);
+  if(editReset) editReset.addEventListener('click', function(){
+    editInputs().forEach(function(inp){ inp.value = itemDefault(inp.getAttribute('data-k')); });
+    var f = editInputs()[0]; if(f){ try{ f.focus(); }catch(e){} }
+  });
+  if(editBack) editBack.addEventListener('click', function(e){ if(e.target === editBack) closeEditSheet(); });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.key === 'Esc') && editBack && !editBack.hidden) closeEditSheet();
+  });
 
   /* =========================================================
      초기화
