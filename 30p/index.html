@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="2027 월천 챌린지 — 매일 30P 쌓아 월천 만드는 초간단 자기관리. 오늘 점수, 누적·반성, 김단장 공식 링크.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="김단장 30P">
+<meta name="application-name" content="김단장 30P">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="김단장 · 2027 월천 챌린지">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="김단장 · 2027 월천 챌린지">
+<meta property="og:description" content="매일 30P 쌓아 월천 만드는 초간단 무료 자기관리 앱">
+<meta property="og:url" content="https://rerbcz.github.io/30p/">
+<meta property="og:image" content="https://rerbcz.github.io/30p/og-30p.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김단장 · 2027 월천 챌린지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="김단장 · 2027 월천 챌린지">
+<meta name="twitter:description" content="매일 30P 쌓아 월천 만드는 초간단 무료 자기관리 앱">
+<meta name="twitter:image" content="https://rerbcz.github.io/30p/og-30p.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>김단장 · 2027 월천 챌린지</title>
+<style>
+:root{
+  --bg:#F5F7FA;
+  --card:#FFFFFF;
+  --line:#E2E8F0;
+  --line-soft:#EDF1F7;
+  --navy:#0F2347;
+  --navy-2:#1B3A6B;
+  --ink:#182235;
+  --muted:#4B5870;
+  --gold:#B8820A;
+  --gold-2:#D49B1A;
+  --gold-ink:#7A5200;
+  --gold-soft:#FFF6DE;
+  --gold-line:#E7CF96;
+  --gold-light:#EBD089;
+  --shadow:0 1px 2px rgba(15,35,71,.04),0 8px 20px rgba(15,35,71,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#E9EEF5}
+body{
+  margin:0;background:#E9EEF5;color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-appearance:none;appearance:none;text-align:left}
+a{color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:8px}
+input::placeholder{color:#5B6A80;opacity:1}
+
+.sheet{
+  position:relative;max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  background:var(--bg);box-shadow:0 0 70px rgba(15,35,71,.10);
+}
+
+/* ---------- 헤더 : 김단장 브랜드 ---------- */
+.mast{display:flex;align-items:center;gap:11px;padding:11px 16px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.brand-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-width:68px;height:46px;padding:0 10px;border-radius:13px;
+  background:linear-gradient(160deg,#1D4077 0%,#0F2347 72%);
+  border:1.5px solid #D49B1A;color:#F2D98B;
+  font-family:Hahmlet,Pretendard,serif;font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1;
+  box-shadow:0 5px 12px rgba(15,35,71,.22);
+}
+.mast-txt{min-width:0}
+.mast h1{
+  margin:0;font-family:Hahmlet,Pretendard,serif;font-weight:800;
+  font-size:clamp(19px,5.2vw,23px);line-height:1.25;letter-spacing:-.015em;color:var(--navy);
+}
+.mast h1 .h-y{
+  display:inline-block;background:var(--navy);color:#F2D98B;
+  font-family:"Barlow Condensed",Hahmlet,serif;font-weight:700;font-size:.94em;letter-spacing:.03em;
+  padding:0 6px 1px;border-radius:6px;margin-right:3px;vertical-align:1px;line-height:1.15;
+}
+.mast-sub{margin:2px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.35}
+
+/* ---------- 패널 공통 ---------- */
+.panel{padding:12px 16px 24px}
+.panel.enter{animation:panelIn .22s ease-out}
+@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.bar{height:12px;border-radius:99px;background:#E6ECF4;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E0AC32,#B8820A);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.sec-t{margin:14px 2px 7px;font-size:13.5px;font-weight:800;color:var(--navy);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sec-t .sec-sub{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.04)}100%{transform:none}}
+
+/* ---------- 탭 1 : 오늘 ---------- */
+.today-card{
+  position:relative;overflow:hidden;border-radius:18px;padding:12px 16px 13px;color:#fff;
+  background:radial-gradient(240px 150px at 100% -10%,rgba(212,155,26,.30),transparent 65%),linear-gradient(155deg,#1B3C70 0%,#0F2347 60%,#0A1A36 100%);
+  box-shadow:0 10px 22px rgba(15,35,71,.22);
+}
+.today-card.pop{animation:pop .4s ease-out}
+.today-card.is-done{box-shadow:0 0 0 2px var(--gold-2),0 10px 22px rgba(15,35,71,.22)}
+.tc-date{margin:0;font-size:12.5px;font-weight:800;color:var(--gold-light);letter-spacing:.005em}
+.tc-main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:2px}
+.tc-num{display:flex;align-items:baseline;gap:5px;margin:0;min-width:0}
+.tc-num b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(46px,13vw,58px);font-weight:700;line-height:.9;color:#fff}
+.tc-num span{font-size:15px;font-weight:700;color:#C9D8EF;white-space:nowrap}
+.tc-state{font-size:12.5px;font-weight:800;color:var(--gold-light);padding-bottom:4px;white-space:nowrap}
+.today-card.is-done .tc-state{color:#fff}
+.today-card .bar{margin-top:9px;background:rgba(255,255,255,.18)}
+.today-card .bar i{background:linear-gradient(90deg,#F0D27A,#D49B1A)}
+
+.goal-chip{margin-top:8px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold-line);padding:4px 6px}
+.gc-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:4px 8px;border-radius:10px}
+.gc-btn:active{background:#FBECBF}
+.gc-tag{display:inline-block;background:#fff;border:1px solid var(--gold-line);border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:800;color:var(--gold-ink);line-height:1.4;letter-spacing:.01em}
+.gc-sentence{font-size:13px;font-weight:700;color:var(--navy);line-height:1.4;letter-spacing:-.01em}
+.gc-sentence b{font-weight:800;color:var(--gold-ink);border-bottom:1.5px dotted var(--gold-2)}
+.gc-edit{display:flex;align-items:center;gap:6px;padding:4px 4px 2px}
+.gc-input{flex:1;min-width:0;height:44px;border:1.5px solid var(--gold-2);border-radius:11px;padding:0 10px;font-size:16px;font-weight:700;color:var(--navy);background:#fff}
+.gc-save{flex:none;min-width:54px;height:44px;padding:0 10px;border-radius:11px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.gc-cancel{flex:none;min-width:48px;height:44px;padding:0 8px;border-radius:11px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+
+.pt-list{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.pt-row{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 8px;min-height:52px}
+.pt-row.has{border-color:var(--gold-line);background:#FFFDF6}
+.pt-key{flex:none;width:30px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.pt-key b{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--navy)}
+.pt-key span{font-size:10px;font-weight:800;color:var(--gold-ink);white-space:nowrap}
+.pt-name{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--ink);line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
+.pt-ctrl{flex:none;display:flex;align-items:center;gap:0}
+.pt-btn{width:44px;height:44px;border-radius:12px;background:#EEF2F8;color:var(--navy);font-size:24px;font-weight:600;display:grid;place-items:center;line-height:1;transition:transform .08s,background .12s}
+.pt-btn:active{transform:scale(.93);background:#DCE5F2}
+.pt-btn:disabled{opacity:.35}
+.pt-count{min-width:26px;text-align:center;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:20px;font-weight:700;color:var(--navy)}
+
+.note-box{margin-top:10px}
+.note-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 4px}
+.note-lab{font-size:12.5px;font-weight:800;color:var(--navy)}
+.note-state{font-size:11.5px;font-weight:700;color:var(--gold-ink)}
+.note-input{display:block;width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;font-weight:600;color:var(--ink);background:#fff}
+.note-input:focus{border-color:var(--gold-2);outline:none}
+.note-input::placeholder{font-size:14px;font-weight:600;color:#5B6A80}
+.slogan{margin:10px 2px 0;text-align:center;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;letter-spacing:-.01em}
+
+/* ---------- 탭 2 : 누적·반성 ---------- */
+.sum-card{
+  display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;color:#fff;
+  background:radial-gradient(260px 150px at 100% -10%,rgba(212,155,26,.28),transparent 65%),linear-gradient(155deg,#1B3C70 0%,#0F2347 60%,#0A1A36 100%);
+  box-shadow:0 10px 22px rgba(15,35,71,.22);
+}
+.sum-cell{min-width:0;padding:12px 14px 13px}
+.sum-cell + .sum-cell{border-left:1px solid rgba(255,255,255,.14)}
+.sum-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.sum-cap{margin:0;font-size:12px;font-weight:800;color:var(--gold-light);white-space:nowrap}
+.sum-pct{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:700;color:#fff;line-height:1}
+.sum-num{display:flex;align-items:baseline;gap:4px;margin:3px 0 7px;min-width:0}
+.sum-num b{font-family:"Barlow Condensed",sans-serif;font-size:clamp(32px,9.5vw,40px);font-weight:700;line-height:.95;color:#fff}
+.sum-num span{font-size:12px;font-weight:700;color:#C9D8EF;white-space:nowrap}
+.sum-cell .bar{height:8px;background:rgba(255,255,255,.18)}
+.sum-cell .bar i{background:linear-gradient(90deg,#F0D27A,#D49B1A)}
+.sum-range{margin:6px 0 0;font-size:11px;font-weight:700;color:#A9BDDC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-cell.is-done{box-shadow:inset 0 0 0 2px var(--gold-2)}
+.sum-cell.is-done .sum-pct{color:var(--gold-light)}
+
+.wk-card{padding:10px 8px 8px}
+.wk-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.wk-col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0 3px;border-radius:12px;min-width:0}
+.wk-col.is-done{background:var(--gold-soft)}
+.wk-v{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:14px;font-weight:700;color:var(--navy);line-height:1}
+.wk-col.is-done .wk-v{color:var(--gold-ink);font-weight:700}
+.wk-col.is-zero .wk-v{color:#66758B}
+.wk-col.is-future .wk-v{color:#66758B}
+.wk-track{width:14px;height:46px;border-radius:99px;background:#E6ECF4;display:flex;align-items:flex-end;overflow:hidden}
+.wk-track i{display:block;width:100%;border-radius:99px;background:linear-gradient(180deg,#E0AC32,#B8820A)}
+.wk-col.is-done .wk-track{background:#EADFC2}
+.wk-col.is-done .wk-track i{background:linear-gradient(180deg,#1B3C70,#0F2347)}
+.wk-col.is-future .wk-track{background:#EEF2F7}
+.wk-d{font-size:11.5px;font-weight:700;color:var(--muted)}
+.wk-col.is-today .wk-d{color:var(--gold-ink);font-weight:800}
+
+.review-line{margin:10px 0 0;padding:10px 12px;border-radius:13px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.45;text-align:center}
+
+.rec-list{padding:3px 0;overflow:hidden}
+.rec-row{display:grid;grid-template-columns:70px 60px 1fr;column-gap:8px;align-items:baseline;padding:10px 12px;border-bottom:1px solid var(--line-soft);min-height:44px}
+.rec-row:last-child{border-bottom:0}
+.rec-date{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap}
+.rec-row.is-zero .rec-date{color:#66758B;font-weight:700}
+.rec-row.is-today .rec-date{color:var(--gold-ink)}
+.rec-score{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:17px;font-weight:700;color:var(--navy);white-space:nowrap}
+.rec-score.is-zero{color:#66758B;font-weight:700}
+.rec-badge{display:inline-block;justify-self:start;font-size:11px;font-weight:800;color:var(--navy);background:linear-gradient(90deg,#F0D27A,#D49B1A);border-radius:99px;padding:2px 6px;line-height:1.35;white-space:nowrap}
+.rec-note{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.42;min-width:0;overflow-wrap:anywhere}
+.rec-row.is-zero .rec-note{color:var(--muted)}
+@media (max-width:360px){
+  .sum-cell{padding:11px 10px 12px}
+  .rec-row{grid-template-columns:62px 56px 1fr;column-gap:6px;padding:10px 10px}
+}
+
+.go-card{
+  margin-top:14px;padding:13px 13px 13px;border-radius:16px;border:1px solid var(--gold-line);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF9EA 100%);box-shadow:var(--shadow);
+}
+.go-title{margin:0 2px 9px;font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.4}
+.go-btn{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 12px;border-radius:12px;
+  background:#fff;border:1.5px solid var(--gold-2);color:var(--navy);font-size:13.5px;font-weight:800;line-height:1.35;text-align:center;
+}
+.go-btn:active{background:var(--gold-soft)}
+
+/* ---------- 탭 3 : 김단장 ---------- */
+.kim-card{
+  display:flex;align-items:center;gap:12px;border-radius:20px;padding:16px;color:#fff;
+  background:radial-gradient(280px 170px at 100% -10%,rgba(212,155,26,.34),transparent 65%),linear-gradient(155deg,#1B3C70 0%,#0F2347 58%,#0A1A36 100%);
+  box-shadow:0 12px 26px rgba(15,35,71,.24);
+}
+.kim-mark{flex:none;width:58px;height:58px;border-radius:15px;border:1.5px solid #D49B1A;background:rgba(255,255,255,.07);display:grid;place-items:center}
+.kim-mark b{font-family:Hahmlet,serif;font-size:28px;font-weight:800;color:#F2D98B;line-height:1}
+.kim-txt{min-width:0}
+.kim-card h2{margin:0;font-family:Hahmlet,serif;font-size:23px;font-weight:800;color:#fff;line-height:1.2}
+.kim-card .kim-cap{margin:4px 0 0;font-size:12.5px;font-weight:800;color:var(--gold-light);line-height:1.4}
+.kim-card .kim-line{margin:2px 0 0;font-size:11.5px;font-weight:600;color:#C9D8EF;line-height:1.4}
+.link-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.link{
+  display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px 8px 14px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--navy);font-size:14.5px;font-weight:800;box-shadow:var(--shadow);
+}
+.link:active{background:#F3F6FA}
+.link .l-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.link .l-sub{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.link .l-arrow{flex:none;width:18px;height:18px;color:var(--gold-ink)}
+.link.is-primary{background:linear-gradient(155deg,#1B3C70,#0F2347);border-color:#D49B1A;color:#fff;box-shadow:0 8px 18px rgba(15,35,71,.2)}
+.link.is-primary .l-sub{color:var(--gold-light)}
+.link.is-primary .l-arrow{color:var(--gold-light)}
+.t-dday{flex:none;font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:12.5px;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:99px;padding:3px 7px;white-space:nowrap;line-height:1.1}
+.t-dday:empty{display:none}
+.hub-note{margin:10px 4px 0;text-align:center;font-size:12.5px;font-weight:600;line-height:1.55;letter-spacing:-.01em;color:#5B6A80;text-wrap:balance}
+.hub-note .hub-how{display:inline-block;margin-top:1px;font-size:11.5px;font-weight:600;color:#66758B;letter-spacing:0;line-height:1.5}
+.foot{margin:18px 0 0;text-align:center;font-size:11.5px;font-weight:600;color:#5B6A80}
+
+/* ---------- 하단 탭바 ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 2px;color:#5B6A80;font-size:12px;font-weight:700;letter-spacing:-.01em}
+.tab svg{width:23px;height:23px}
+.tab.is-active{color:var(--navy)}
+.tab.is-active::before{content:"";position:absolute;top:0;left:26%;right:26%;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#E0AC32,#B8820A)}
+.tab[data-tab="kim"]{color:var(--navy);font-weight:800}
+.tab[data-tab="kim"].is-active{color:var(--gold-ink)}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="mast">
+    <div class="brand-badge" aria-label="김단장">김단장</div>
+    <div class="mast-txt">
+      <h1><span class="h-y">2027</span> 월천 챌린지</h1>
+      <p class="mast-sub">매일 30P 쌓아 월천 만드는 초간단 자기관리</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 탭 1 : 오늘 ============ -->
+    <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+      <div class="today-card" id="today-card">
+        <p class="tc-date" id="today-date">오늘</p>
+        <div class="tc-main">
+          <p class="tc-num"><b id="today-total">0</b><span>/ 30점</span></p>
+          <span class="tc-state" id="today-state">30점 목표</span>
+        </div>
+        <div class="bar" id="today-gauge" role="progressbar" aria-label="오늘 30포인트" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i id="today-bar"></i></div>
+      </div>
+
+      <div class="goal-chip" id="goal-chip">
+        <button type="button" class="gc-btn" id="decl-btn" aria-label="월천 목표 이름 수정">
+          <span class="gc-tag">월천 목표</span>
+          <span class="gc-sentence">(<b id="decl-name-view">김단장</b>)은 반드시 월 1,000만원을 벌 것이다</span>
+        </button>
+        <div class="gc-edit" id="decl-edit" hidden>
+          <input class="gc-input" id="decl-input" type="text" maxlength="12" placeholder="이름" aria-label="이름 수정" autocomplete="off" enterkeyhint="done">
+          <button type="button" class="gc-save" id="decl-save">저장</button>
+          <button type="button" class="gc-cancel" id="decl-cancel">취소</button>
+        </div>
+      </div>
+
+      <div class="pt-list" id="today-items"></div>
+
+      <div class="note-box">
+        <div class="note-head">
+          <label class="note-lab" for="note-input">오늘 한 줄 반성</label>
+          <span class="note-state" id="note-state" role="status">자동 저장</span>
+        </div>
+        <input class="note-input" id="note-input" type="text" maxlength="120" placeholder="오늘 잘한 점 / 아쉬운 점 한 줄" autocomplete="off" enterkeyhint="done">
+      </div>
+
+      <p class="slogan">"오늘 나의 하루는 10년 뒤 나의 하루의 모습을 결정 짓는다."</p>
+    </section>
+
+    <!-- ============ 탭 2 : 누적·반성 ============ -->
+    <section class="panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <div class="sum-card">
+        <div class="sum-cell" id="wk-card">
+          <div class="sum-top"><p class="sum-cap">이번 주 누적</p><span class="sum-pct" id="wk-pct">0%</span></div>
+          <p class="sum-num"><b id="wk-total">0</b><span>/ 150점</span></p>
+          <div class="bar" id="wk-gauge" role="progressbar" aria-label="이번 주 누적 150점" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0"><i id="wk-bar"></i></div>
+          <p class="sum-range" id="wk-range">—</p>
+        </div>
+        <div class="sum-cell" id="mo-card">
+          <div class="sum-top"><p class="sum-cap">이번 달 누적</p><span class="sum-pct" id="mo-pct">0%</span></div>
+          <p class="sum-num"><b id="mo-total">0</b><span>/ 600점</span></p>
+          <div class="bar" id="mo-gauge" role="progressbar" aria-label="이번 달 누적 600점" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0"><i id="mo-bar"></i></div>
+          <p class="sum-range" id="mo-range">—</p>
+        </div>
+      </div>
+
+      <h2 class="sec-t">이번 주 한눈에 <span class="sec-sub">월~일 · 30P × 5일</span></h2>
+      <div class="card wk-card"><div class="wk-bars" id="wk-chart"></div></div>
+
+      <p class="review-line" id="month-stats">30P 달성 0일 · 활동 0일 · 0점 0일 · 일평균 0점</p>
+
+      <h2 class="sec-t">날짜별 기록 <span class="sec-sub">최근 14일 + 기록한 날</span></h2>
+      <div class="card rec-list" id="rec-list"></div>
+
+      <div class="go-card">
+        <p class="go-title">막히거나 점수가 잘 안 오르나요?</p>
+        <button type="button" class="go-btn" id="go-kim">김단장 강의 · 무료 특강 · 채용 보기 →</button>
+      </div>
+    </section>
+
+    <!-- ============ 탭 3 : 김단장 ============ -->
+    <section class="panel" id="panel-kim" role="tabpanel" aria-labelledby="tab-kim" hidden>
+      <div class="kim-card">
+        <div class="kim-mark" aria-hidden="true"><b>김</b></div>
+        <div class="kim-txt">
+          <h2>김단장</h2>
+          <p class="kim-cap">19년 현장 세일즈 · 600명 조직 총괄사업단장</p>
+          <p class="kim-line">현대홈쇼핑GA KD부문 · 영업의 모든 것을 현장에서 증명합니다</p>
+        </div>
+      </div>
+
+      <div class="link-list">
+        <a class="link is-primary" href="https://rerbcz.github.io/pdf/" target="_blank" rel="noopener">
+          <span class="l-main"><span>무료 영업·리더십 PDF 3종 받기</span><span class="l-sub">김단장의 무료 자료</span></span>
+          <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://rerbcz.github.io/" target="_blank" rel="noopener">
+          <span class="l-main"><span>온라인 강의 『영업의 모든 것』</span><span class="l-sub">클래스유 · 1,946명 수강</span></span>
+          <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://rerbcz.github.io/tour/" target="_blank" rel="noopener">
+          <span class="l-main"><span>서울 무료 특강</span><span class="l-sub">2027.01.19(화) 14:00–16:00</span></span>
+          <span class="t-dday" data-date="2027-01-19"></span>
+          <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://rerbcz.github.io/tour/" target="_blank" rel="noopener">
+          <span class="l-main"><span>부산 무료 특강</span><span class="l-sub">2027.02.16(화) 14:00–16:00</span></span>
+          <span class="t-dday" data-date="2027-02-16"></span>
+          <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://rerbcz.github.io/lecture/" target="_blank" rel="noopener">
+          <span class="l-main"><span>기업·조직 출강 문의</span></span>
+          <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://rerbcz.github.io/recruit/" target="_blank" rel="noopener">
+          <span class="l-main"><span>현대홈쇼핑GA 채용 안내</span></span>
+          <svg class="l-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+
+      <p class="hub-note">※ 홈 화면에 추가하면 앱처럼 매일 1초 만에 열려요.<br><span class="hub-how">iPhone 공유 → 홈 화면에 추가 · Chrome 메뉴 → 홈 화면에 추가</span></p>
+
+      <p class="foot">김단장 · 현대홈쇼핑GA KD부문 총괄사업단장</p>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="월천 챌린지 메뉴">
+  <div class="tabbar-in" role="tablist">
+    <button type="button" class="tab is-active" id="tab-today" role="tab" aria-selected="true" aria-controls="panel-today" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.2 12.3l2.5 2.5 5.1-5.4"/></svg>
+      <span>오늘</span>
+    </button>
+    <button type="button" class="tab" id="tab-review" role="tab" aria-selected="false" aria-controls="panel-review" data-tab="review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M7.5 19.5v-6.5"/><path d="M12 19.5V5.5"/><path d="M16.5 19.5V10"/></svg>
+      <span>누적·반성</span>
+    </button>
+    <button type="button" class="tab" id="tab-kim" role="tab" aria-selected="false" aria-controls="panel-kim" data-tab="kim">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 2.2 3.4-.3.6 3.4 2.6 2.5-2.6 2.5-.6 3.4-3.4-.3L12 20.8l-2.6-2.2-3.4.3-.6-3.4L2.8 13l2.6-2.5.6-3.4 3.4.3L12 3.2z"/><path d="M9 12.2l2.1 2.1 4-4"/></svg>
+      <span>김단장</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
+    del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(ch){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[ch];
+    });
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function fmt(n){
+    if(n === null || n === undefined || !isFinite(n)) return '—';
+    var r = Math.round(n * 10) / 10;
+    var neg = r < 0;
+    r = Math.abs(r);
+    var whole = Math.floor(r + 1e-9);
+    var dec = Math.round((r - whole) * 10);
+    if(dec === 10){ whole += 1; dec = 0; }
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if(dec > 0) s += '.' + dec;
+    return (neg ? '-' : '') + s;
+  }
+
+  var rollPrev = new WeakMap();
+  function roll(el, target){
+    if(!el) return;
+    if(!isFinite(target)){
+      rollPrev.set(el, NaN);
+      el.textContent = '—';
+      return;
+    }
+    var prev = rollPrev.get(el);
+    var from = (prev === undefined || !isFinite(prev)) ? 0 : prev;
+    rollPrev.set(el, target);
+    if(reduceMotion || from === target){
+      el.textContent = fmt(target);
+      return;
+    }
+    var start = null, dur = 320;
+    function frame(ts){
+      if(start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(p === 1 ? target : from + (target - from) * e);
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- 날짜 도우미 ---------- */
+  function dateStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function sameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function dsOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function fmtShort(d){ return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function weekStartOf(d){
+    var x = dateStart(d);
+    var dow = x.getDay();
+    var back = dow === 0 ? 6 : dow - 1;
+    return addDays(x, -back);
+  }
+  var DOW = ['일','월','화','수','목','금','토'];
+
+  /* ---------- 30P 항목 (30포인트 양식 원문 그대로) ---------- */
+  var PT_ITEMS = [
+    { k:'A', pts:5, name:'클로징(2차, 3차) 미팅 횟수' },
+    { k:'B', pts:4, name:'초회(1차) 미팅 횟수' },
+    { k:'C', pts:3, name:'얼굴 도장/안부 미팅 횟수' },
+    { k:'D', pts:2, name:'소개를 받을시 인원당 2점' },
+    { k:'E', pts:1, name:'가망고객/고객 전화통화 횟수(동료, 가족 제외)' }
+  ];
+  var PT_DAY = 30, PT_WEEK = 150, PT_MONTH = 600;
+
+  function ptsOf(v){
+    var s = 0;
+    PT_ITEMS.forEach(function(it){ s += (v[it.k] || 0) * it.pts; });
+    return s;
+  }
+  /* 기존 pt_YYYY-MM-DD (A~E + met/closed 등)를 그대로 읽고, 모르는 키는 보존한다 */
+  function ptLoad(ds){
+    var st = { v:{}, total:0, raw:{} };
+    var rawStr = store.get('pt_' + ds);
+    if(rawStr){
+      try{
+        var o = JSON.parse(rawStr);
+        if(o && typeof o === 'object' && !Array.isArray(o)){
+          st.raw = o;
+          PT_ITEMS.forEach(function(it){
+            var c = Math.floor(Number(o[it.k]) || 0);
+            if(c > 0) st.v[it.k] = Math.min(c, 99);
+          });
+        }
+      }catch(e){}
+    }
+    st.total = ptsOf(st.v);
+    return st;
+  }
+  function ptSave(ds, st){
+    var o = {};
+    Object.keys(st.raw || {}).forEach(function(k){ o[k] = st.raw[k]; });
+    PT_ITEMS.forEach(function(it){
+      var c = st.v[it.k] || 0;
+      if(c > 0) o[it.k] = c; else delete o[it.k];
+    });
+    if(ptsOf(st.v) >= PT_DAY) o.closed = 1; else delete o.closed;
+    if(!Object.keys(o).length) store.del('pt_' + ds);
+    else store.set('pt_' + ds, JSON.stringify(o));
+    st.raw = o;
+  }
+  function scoreOf(ds){ return ptLoad(ds).total; }
+
+  /* =========================================================
+     탭 1 : 오늘
+     ========================================================= */
+  var todayDs = '', todaySt = null;
+  var noteTimer = null, noteStateTimer = null;
+
+  function renderToday(pop){
+    var d = new Date();
+    var total = todaySt.total;
+    $('#today-date').textContent = '오늘 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ')';
+    roll($('#today-total'), total);
+    var pctRaw = total / PT_DAY * 100;
+    $('#today-bar').style.width = Math.max(0, Math.min(100, pctRaw)) + '%';
+    $('#today-gauge').setAttribute('aria-valuenow', String(Math.min(PT_DAY, total)));
+    var done = total >= PT_DAY;
+    var card = $('#today-card');
+    card.classList.toggle('is-done', done);
+    card.classList.remove('pop');
+    if(pop && done){ void card.offsetWidth; card.classList.add('pop'); }
+    $('#today-state').textContent = total === 0 ? '30점 목표'
+      : (done ? (total === PT_DAY ? '30점 완성!' : total + '점 달성!') : (PT_DAY - total) + '점 남음');
+
+    var html = '';
+    PT_ITEMS.forEach(function(it){
+      var c = todaySt.v[it.k] || 0;
+      html += '<div class="pt-row' + (c > 0 ? ' has' : '') + '" data-k="' + it.k + '">'
+        + '<span class="pt-key"><b>' + it.k + '</b><span>' + it.pts + '점</span></span>'
+        + '<span class="pt-name">' + esc(it.name) + '</span>'
+        + '<div class="pt-ctrl">'
+        + '<button type="button" class="pt-btn pt-step" data-k="' + it.k + '" data-dir="-1" aria-label="' + it.k + ' 기록 줄이기"' + (c <= 0 ? ' disabled' : '') + '>−</button>'
+        + '<span class="pt-count" aria-live="polite">' + c + '</span>'
+        + '<button type="button" class="pt-btn pt-step" data-k="' + it.k + '" data-dir="1" aria-label="' + it.k + ' 기록 늘리기">+</button>'
+        + '</div>'
+        + '</div>';
+    });
+    $('#today-items').innerHTML = html;
+  }
+
+  $('#today-items').addEventListener('click', function(e){
+    var btn = e.target.closest('.pt-step');
+    if(!btn || btn.disabled) return;
+    var k = btn.getAttribute('data-k');
+    var dir = Number(btn.getAttribute('data-dir'));
+    var before = ptsOf(todaySt.v);
+    var cur = todaySt.v[k] || 0;
+    var next = Math.max(0, Math.min(99, cur + dir));
+    if(next === cur) return;
+    if(next > 0) todaySt.v[k] = next; else delete todaySt.v[k];
+    var after = ptsOf(todaySt.v);
+    todaySt.total = after;
+    ptSave(todayDs, todaySt);
+    renderToday(before < PT_DAY && after >= PT_DAY);
+  });
+
+  /* ---------- 월천 목표 선언 (이름만 수정) ---------- */
+  var declName = '김단장';
+  function loadDecl(){
+    var saved = store.get('declare_name');
+    declName = (saved === null || saved === undefined || saved === '') ? '김단장' : saved;
+  }
+  function renderDecl(){ $('#decl-name-view').textContent = declName; }
+  function openDeclEdit(){
+    $('#decl-btn').hidden = true;
+    $('#decl-edit').hidden = false;
+    var inp = $('#decl-input');
+    inp.value = declName;
+    try{ inp.focus(); inp.select(); }catch(e){}
+  }
+  function closeDeclEdit(){
+    $('#decl-edit').hidden = true;
+    $('#decl-btn').hidden = false;
+  }
+  function saveDecl(){
+    var inp = $('#decl-input');
+    var v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 12);
+    if(v && v !== declName){
+      declName = v;
+      store.set('declare_name', declName);
+    }
+    renderDecl();
+    closeDeclEdit();
+  }
+  $('#decl-btn').addEventListener('click', openDeclEdit);
+  $('#decl-save').addEventListener('click', saveDecl);
+  $('#decl-cancel').addEventListener('click', function(){ closeDeclEdit(); });
+  $('#decl-input').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); saveDecl(); }
+    else if(e.key === 'Escape'){ closeDeclEdit(); }
+  });
+
+  /* ---------- 오늘 한 줄 반성 (자동 저장) ---------- */
+  var noteInput = $('#note-input');
+  var noteStateEl = $('#note-state');
+  function noteKey(ds){ return 'note_' + ds; }
+  function setNoteState(txt, back){
+    noteStateEl.textContent = txt;
+    if(noteStateTimer){ clearTimeout(noteStateTimer); noteStateTimer = null; }
+    if(back){
+      noteStateTimer = setTimeout(function(){
+        noteStateEl.textContent = '자동 저장';
+        noteStateTimer = null;
+      }, 1400);
+    }
+  }
+  function loadNote(){
+    var v = store.get(noteKey(todayDs));
+    noteInput.value = (v === null || v === undefined) ? '' : v;
+    setNoteState('자동 저장');
+  }
+  function saveNote(){
+    if(noteTimer){ clearTimeout(noteTimer); noteTimer = null; }
+    var v = noteInput.value.trim();
+    var k = noteKey(todayDs);
+    var cur = store.get(k);
+    if(!v){
+      if(cur !== null) store.del(k);
+    } else if(cur !== v){
+      store.set(k, v);
+    }
+    setNoteState('저장됨', true);
+  }
+  noteInput.addEventListener('input', function(){
+    if(noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(saveNote, 300);
+    setNoteState('저장 중…', false);
+  });
+  noteInput.addEventListener('blur', function(){
+    if(noteTimer) saveNote();
+  });
+  noteInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); noteInput.blur(); }
+  });
+
+  /* =========================================================
+     탭 2 : 누적·반성
+     ========================================================= */
+  function renderReview(){
+    var now = new Date();
+    var today = dateStart(now);
+    var y = today.getFullYear(), m = today.getMonth();
+    var elapsed = today.getDate();
+
+    /* 이번 주 (월~일) */
+    var ws = weekStartOf(today);
+    var days = [], totals = [], wTotal = 0;
+    for(var i = 0; i < 7; i++){
+      var dw = addDays(ws, i);
+      var sw = scoreOf(dsOf(dw));
+      days.push(dw); totals.push(sw); wTotal += sw;
+    }
+    var wpct = wTotal / PT_WEEK * 100;
+    roll($('#wk-total'), wTotal);
+    $('#wk-pct').textContent = Math.round(wpct) + '%';
+    $('#wk-bar').style.width = Math.min(100, wpct) + '%';
+    $('#wk-gauge').setAttribute('aria-valuenow', String(Math.min(PT_WEEK, wTotal)));
+    $('#wk-range').textContent = fmtShort(days[0]) + ' – ' + fmtShort(days[6]);
+    $('#wk-card').classList.toggle('is-done', wTotal >= PT_WEEK);
+
+    var html = '';
+    for(var k = 0; k < 7; k++){
+      var dt = days[k], t = totals[k];
+      var future = dt.getTime() > today.getTime();
+      var cls = 'wk-col';
+      if(sameDay(dt, today)) cls += ' is-today';
+      if(future) cls += ' is-future';
+      else if(t >= PT_DAY) cls += ' is-done';
+      else if(t === 0) cls += ' is-zero';
+      html += '<div class="' + cls + '" data-d="' + DOW[dt.getDay()] + '">'
+        + '<span class="wk-v">' + (future ? '–' : t) + '</span>'
+        + '<span class="wk-track"><i style="height:' + (future ? 0 : Math.min(100, t / PT_DAY * 100)) + '%"></i></span>'
+        + '<span class="wk-d">' + DOW[dt.getDay()] + '</span>'
+        + '</div>';
+    }
+    $('#wk-chart').innerHTML = html;
+
+    /* 이번 달 */
+    var last = new Date(y, m + 1, 0).getDate();
+    var mTotal = 0, doneDays = 0, activeDays = 0;
+    for(var d = 1; d <= last; d++){
+      if(d > elapsed) break;
+      var s = scoreOf(dsOf(new Date(y, m, d)));
+      mTotal += s;
+      if(s >= PT_DAY) doneDays++;
+      if(s > 0) activeDays++;
+    }
+    var mpct = mTotal / PT_MONTH * 100;
+    roll($('#mo-total'), mTotal);
+    $('#mo-pct').textContent = Math.round(mpct) + '%';
+    $('#mo-bar').style.width = Math.min(100, mpct) + '%';
+    $('#mo-gauge').setAttribute('aria-valuenow', String(Math.min(PT_MONTH, mTotal)));
+    $('#mo-range').textContent = y + '년 ' + (m + 1) + '월';
+    $('#mo-card').classList.toggle('is-done', mTotal >= PT_MONTH);
+
+    var zeroDays = elapsed - activeDays;
+    var avg = elapsed > 0 ? mTotal / elapsed : 0;
+    $('#month-stats').textContent = '30P 달성 ' + doneDays + '일 · 활동 ' + activeDays + '일 · 0점 ' + zeroDays + '일 · 일평균 ' + fmt(avg) + '점';
+
+    /* 날짜별 기록 (오늘~과거순, 최근 14일 + 기록 있는 날) */
+    var rows = '';
+    for(var day = elapsed; day >= 1; day--){
+      var dd = new Date(y, m, day);
+      var ds = dsOf(dd);
+      var sc = scoreOf(ds);
+      var note = store.get('note_' + ds) || '';
+      var age = elapsed - day;
+      if(age >= 14 && sc === 0 && !note) continue;
+      var rcls = 'rec-row';
+      if(sc === 0) rcls += ' is-zero';
+      if(day === elapsed) rcls += ' is-today';
+      var val;
+      if(sc >= PT_DAY) val = '<span class="rec-badge">30P 달성</span>';
+      else if(sc === 0) val = '<span class="rec-score is-zero">0점</span>';
+      else val = '<span class="rec-score">' + sc + '점</span>';
+      rows += '<div class="' + rcls + '" data-ds="' + ds + '">'
+        + '<span class="rec-date">' + (m + 1) + '/' + day + ' (' + DOW[dd.getDay()] + ')</span>'
+        + val
+        + '<span class="rec-note">' + esc(note) + '</span>'
+        + '</div>';
+    }
+    $('#rec-list').innerHTML = rows;
+  }
+
+  /* =========================================================
+     탭 전환
+     ========================================================= */
+  var tabBtns = $$('.tab');
+  var panels = { today: $('#panel-today'), review: $('#panel-review'), kim: $('#panel-kim') };
+
+  function activateTab(name){
+    if(!panels[name]) name = 'today';
+    if(!$('#decl-edit').hidden) closeDeclEdit();
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function(k){
+      var p = panels[k];
+      if(k === name){
+        p.hidden = false;
+        p.classList.remove('enter');
+        void p.offsetWidth;
+        p.classList.add('enter');
+      } else {
+        p.hidden = true;
+      }
+    });
+    if(name === 'today') renderToday();
+    else if(name === 'review') renderReview();
+    if(window.scrollY > 0) window.scrollTo(0, 0);
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){ activateTab(b.getAttribute('data-tab')); });
+  });
+  $('#go-kim').addEventListener('click', function(){ activateTab('kim'); });
+
+  /* ---------- 특강 D-day ---------- */
+  $$('.t-dday').forEach(function(el){
+    var parts = el.getAttribute('data-date').split('-');
+    var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((target - today) / 86400000);
+    if(diff > 0) el.textContent = 'D-' + diff;
+    else if(diff === 0) el.textContent = 'D-DAY';
+    else el.textContent = '';
+  });
+
+  /* =========================================================
+     초기화
+     ========================================================= */
+  function initDay(){
+    todayDs = dsOf(new Date());
+    todaySt = ptLoad(todayDs);
+    loadNote();
+    renderToday();
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) return;
+    var t = dsOf(new Date());
+    if(t !== todayDs){
+      if(noteTimer) saveNote();
+      initDay();
+      renderReview();
+    }
+  });
+  window.addEventListener('pagehide', function(){ if(noteTimer) saveNote(); });
+
+  loadDecl();
+  renderDecl();
+  initDay();
+  activateTab('today');
+})();
+</script>
+</body>
+</html>
