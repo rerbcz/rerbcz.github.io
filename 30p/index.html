@@ -815,5 +815,57 @@ input::placeholder{color:#5B6A80;opacity:1}
   activateTab('today');
 })();
 </script>
+<!-- 익명 방문·클릭 집계 (랜덤 방문자 ID만, 개인정보 수집 없음) -->
+<script>
+(function(){
+  'use strict';
+  var TURL='https://script.google.com/macros/s/AKfycby5M4b_qB9nSGYeqFnOVGhXs-0AqRrZ5jAKaw5DYKE3gpNL6FfZYbwzHlK-dAz7bynQQg/exec';
+  function tVid(){
+    try{
+      var v=localStorage.getItem('30p_vid');
+      if(!v || !/^v_[A-Za-z0-9_]{4,24}$/.test(v)){
+        var c='abcdefghijklmnopqrstuvwxyz'+'0123'+'456789', s='v_';
+        for(var i=0;i<12;i++) s+=c.charAt(Math.floor(Math.random()*c.length));
+        v=s; localStorage.setItem('30p_vid', v);
+      }
+      return v;
+    }catch(e){ return ''; }
+  }
+  function tRef(){
+    try{
+      var r=document.referrer||'';
+      if(!r) return 'direct';
+      var a=document.createElement('a'); a.href=r;
+      var h=(a.hostname||'').toLowerCase().replace(/^www\./,'').slice(0,60);
+      if(!h || h==='rerbcz.github.io') return 'direct';
+      return h;
+    }catch(e){ return 'direct'; }
+  }
+  function tDay(){
+    var d=new Date(Date.now()+9*3600000);
+    return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);
+  }
+  var vid=tVid();
+  if(!vid) return;
+  var ref=tRef(), day=tDay();
+  function tSend(ev){
+    try{
+      var u=TURL+'?action=log&date='+day+'&vid='+encodeURIComponent(vid)+'&event='+ev+'&ref='+encodeURIComponent(ref);
+      fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});
+    }catch(e){}
+  }
+  try{
+    if(!sessionStorage.getItem('30p_visit')){
+      sessionStorage.setItem('30p_visit','1');
+      tSend('visit');
+    }
+  }catch(e){ tSend('visit'); }
+  var TEV=['click_pdf','click_course','click_seoul','click_busan','click_lecture','click_recruit'];
+  var tl=document.querySelectorAll('#panel-kim .link-list a.link');
+  for(var i=0;i<tl.length && i<TEV.length;i++){
+    (function(a,ev){ a.addEventListener('click', function(){ tSend(ev); }); })(tl[i], TEV[i]);
+  }
+})();
+</script>
 </body>
 </html>
