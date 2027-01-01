@@ -145,6 +145,16 @@
   .empty p{margin-top:7px;color:var(--muted);font-weight:600;font-size:13.8px;line-height:1.6}
   .sched-foot{text-align:center;margin-top:16px;font-size:12.3px;color:var(--muted);font-weight:600}
 
+  /* ---------- SCENE (실제 무료특강 현장) ---------- */
+  .scene{background:radial-gradient(640px 340px at 50% -60px,rgba(201,164,92,.22),transparent 65%),linear-gradient(180deg,var(--navy2),var(--navy));color:var(--ivory)}
+  .scene .eyebrow{color:var(--gold2)}
+  .scene .eyebrow::before,.scene .eyebrow::after{background:var(--gold2)}
+  .scene .sec-h em{color:var(--gold2)}
+  .scene-fig{margin:24px auto 0;max-width:520px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,164,92,.45);box-shadow:0 18px 40px rgba(0,0,0,.35);background:#0a1a30}
+  .scene-fig img{width:100%;height:auto}
+  .scene-fig figcaption{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;background:rgba(255,255,255,.04);border-top:1px solid rgba(201,164,92,.3);color:#dbe3ef;font-size:13.2px;font-weight:700;letter-spacing:-.01em;line-height:1.4;text-align:center}
+  .scene-fig figcaption::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold2);flex:none}
+
   /* ---------- LEARN ---------- */
   .learn{background:var(--ivory)}
   .learn-list{display:grid;gap:11px;margin-top:24px}
@@ -279,6 +289,15 @@
     </details>
 
     <p class="sched-foot">※ 특강 일정과 장소는 사정에 따라 변경될 수 있습니다.</p>
+  </section>
+
+  <section class="scene" id="scene">
+    <div class="center"><span class="eyebrow">REAL SCENE</span></div>
+    <h2 class="sec-h" style="margin-top:13px">실제 <em>무료특강 현장</em></h2>
+    <figure class="scene-fig">
+      <img src="scene-lecture.jpg" width="1500" height="1037" alt="스크린 앞에서 무료특강을 진행하는 김단장과 자리를 가득 채운 참석자들" loading="lazy" decoding="async" />
+      <figcaption>지난 무료특강 현장 모습</figcaption>
+    </figure>
   </section>
 
   <section class="learn">
