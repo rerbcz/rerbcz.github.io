@@ -334,6 +334,44 @@ input::placeholder{color:#5B6A80;opacity:1}
 .course-banner:active{background:var(--gold-soft)}
 .course-banner .cb-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .course-banner .cb-arrow{flex:none;width:16px;height:16px;color:var(--gold-ink)}
+/* ---------- 오늘 30P 한 줄 복사 (공유) ---------- */
+.install-row.has-share{justify-content:space-between}
+.share-pill{background:linear-gradient(155deg,#1B3C70,#0F2347);border-color:#D49B1A;color:#fff;box-shadow:0 4px 10px rgba(15,35,71,.18)}
+.share-pill:active{background:#0F2347}
+.share-pill.is-copied{background:var(--gold-soft);border-color:var(--gold-2);color:var(--gold-ink)}
+
+/* ---------- 토스트 (복사·백업 안내) ---------- */
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:90;width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:14px;background:linear-gradient(155deg,#1B3C70,#0F2347);border:1.5px solid #D49B1A;color:#fff;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.01em;text-align:center;text-wrap:balance;box-shadow:0 10px 24px rgba(10,26,54,.3);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 달성 순간 CTA (30P 달성 · 일마감 저장 직후 · 하루 1회) ---------- */
+.cta-sheet{padding:8px 18px calc(14px + env(safe-area-inset-bottom,0px))}
+.cta-sheet:focus{outline:none}
+.cta-kicker{display:inline-block;margin:0 0 3px;padding:2px 9px;border-radius:99px;background:var(--gold-soft);border:1px solid var(--gold-line);font-size:11.5px;font-weight:800;color:var(--gold-ink);line-height:1.45;letter-spacing:-.01em}
+.cta-lead{margin:11px 0 0;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.45;letter-spacing:-.01em}
+.cta-lead b{font-weight:800;color:var(--gold-ink);white-space:nowrap}
+.cta-actions{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+.cta-primary{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;padding:8px 12px;border-radius:13px;background:linear-gradient(155deg,#1B3C70,#0F2347);border:1.5px solid #D49B1A;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;line-height:1.3;box-shadow:0 8px 18px rgba(15,35,71,.2)}
+.cta-primary:active{opacity:.92}
+.cta-primary .cta-arrow{flex:none;width:16px;height:16px;color:var(--gold-light)}
+.cta-secondary{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:6px 10px;border-radius:13px;background:#fff;border:1.5px solid var(--gold-line);color:var(--navy);font-size:13.5px;font-weight:800;text-align:center;text-decoration:none;line-height:1.3}
+.cta-secondary:active{background:var(--gold-soft)}
+.cta-close{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:4px;padding:6px 10px;border-radius:13px;color:var(--muted);font-size:13px;font-weight:800;text-align:center}
+.cta-close:active{color:var(--navy)}
+
+/* ---------- 기록 백업 · 복원 ---------- */
+.backup-card{margin-top:14px;padding:13px 13px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.backup-title{margin:0 2px 3px;font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.4}
+.backup-desc{margin:0 2px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.backup-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:6px 8px;border-radius:12px;font-size:13.5px;font-weight:800;line-height:1.3;text-align:center;letter-spacing:-.01em;white-space:nowrap}
+.backup-btn .bk-ico{flex:none;width:15px;height:15px}
+.backup-btn.is-save{background:linear-gradient(155deg,#1B3C70,#0F2347);border:1.5px solid #D49B1A;color:#fff;box-shadow:0 6px 14px rgba(15,35,71,.18)}
+.backup-btn.is-load{background:#fff;border:1.5px solid var(--gold-2);color:var(--navy)}
+.backup-btn:active{opacity:.9}
+.backup-tip{margin:8px 2px 0;font-size:11.5px;font-weight:600;color:#5B6A80;line-height:1.5;text-align:center;text-wrap:balance}
+.restore-warn{margin:11px 0 0;padding:10px 11px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-size:12.5px;font-weight:700;color:var(--gold-ink);line-height:1.45;letter-spacing:-.01em;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -349,7 +387,8 @@ input::placeholder{color:#5B6A80;opacity:1}
   <main id="main">
     <!-- ============ 탭 1 : 오늘 ============ -->
     <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
-<div class="install-row" id="install-row">
+<div class="install-row has-share" id="install-row">
+        <button type="button" class="install-pill share-pill" id="share-btn" aria-label="오늘 30P 결과 한 줄 복사">📋 오늘 30P 복사</button>
         <button type="button" class="install-pill" id="install-open" aria-haspopup="dialog" aria-controls="inst-back">📲 앱처럼 설치</button>
       </div>
       <div class="today-card" id="today-card">
@@ -423,6 +462,17 @@ input::placeholder{color:#5B6A80;opacity:1}
       <div class="go-card">
         <p class="go-title">막히거나 점수가 잘 안 오르나요?</p>
         <button type="button" class="go-btn" id="go-kim">김단장 강의 · 무료 특강 · 채용 보기 →</button>
+      </div>
+
+      <div class="backup-card" id="backup-card">
+        <p class="backup-title">기록 백업 · 복원</p>
+        <p class="backup-desc">폰을 바꾸거나 기록이 날아갈 때를 대비해 30P 기록 전체를 파일 하나로 보관해요</p>
+        <div class="backup-actions">
+          <button type="button" class="backup-btn is-save" id="backup-save"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>백업 저장</button>
+          <button type="button" class="backup-btn is-load" id="backup-restore"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 19.5h14"/></svg>백업 복원</button>
+        </div>
+        <input type="file" id="backup-file" accept="application/json,.json" hidden>
+        <p class="backup-tip">날짜별 기록, 한 줄 반성, 커스텀 항목, 목표 이름까지 모두 담겨요</p>
       </div>
     </section>
 
@@ -537,6 +587,48 @@ input::placeholder{color:#5B6A80;opacity:1}
     <p class="edit-tip">비운 항목은 저장하면 기본 문구로 돌아가요 · 40자까지</p>
   </div>
 </div>
+
+
+<!-- 달성 순간 CTA (30P 달성 · 일마감 저장 직후 · 하루 1회) -->
+<div class="inst-back" id="cta-back" hidden>
+  <div class="inst-sheet cta-sheet" id="cta-sheet" role="dialog" aria-modal="true" aria-labelledby="cta-title" tabindex="-1">
+    <div class="inst-grab" aria-hidden="true"></div>
+    <div class="inst-head">
+      <span class="inst-badge" aria-hidden="true" id="cta-badge">🎯</span>
+      <div class="inst-titles">
+        <span class="cta-kicker" id="cta-kicker">오늘 30P 달성!</span>
+        <h2 class="inst-title" id="cta-title">오늘 기록 저장 완료!</h2>
+      </div>
+    </div>
+    <p class="cta-lead" id="cta-lead">내일 성적 올리는 <b>무료 OT·1강</b> 보기</p>
+    <div class="cta-actions">
+      <a class="cta-primary" id="cta-course" href="https://www.classu.co.kr/me/7372" target="_blank" rel="noopener">무료 OT·1강 보기<svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a class="cta-secondary" id="cta-pdf" href="https://rerbcz.github.io/pdf/" target="_blank" rel="noopener">무료 영업·리더십 PDF 3종 받기</a>
+    </div>
+    <button type="button" class="cta-close" id="cta-close">닫기</button>
+  </div>
+</div>
+
+<!-- 백업 복원 확인 시트 -->
+<div class="inst-back" id="restore-back" hidden>
+  <div class="inst-sheet" id="restore-sheet" role="dialog" aria-modal="true" aria-labelledby="restore-title">
+    <div class="inst-grab" aria-hidden="true"></div>
+    <div class="inst-head">
+      <span class="inst-badge" aria-hidden="true">💾</span>
+      <div class="inst-titles">
+        <h2 class="inst-title" id="restore-title">백업으로 복원할까요?</h2>
+        <p class="inst-lead" id="restore-lead">백업 내용</p>
+      </div>
+    </div>
+    <p class="restore-warn">지금 이 폰에 저장된 30P 기록과 반성, 항목 문구가 모두 백업 파일 내용으로 바뀝니다. 되돌릴 수 없어요.</p>
+    <div class="inst-actions">
+      <button type="button" class="inst-btn is-copy" id="restore-cancel">취소</button>
+      <button type="button" class="inst-btn is-close" id="restore-ok">복원하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function(){
@@ -713,6 +805,7 @@ input::placeholder{color:#5B6A80;opacity:1}
     todaySt.total = after;
     ptSave(todayDs, todaySt);
     renderToday(before < PT_DAY && after >= PT_DAY);
+    if(before < PT_DAY && after >= PT_DAY) maybeShowCta('score');
   });
 
   /* ---------- 월천 목표 선언 (이름만 수정) ---------- */
@@ -782,13 +875,16 @@ input::placeholder{color:#5B6A80;opacity:1}
     }
     setNoteState('저장됨', true);
   }
+  var noteDirty = false;
   noteInput.addEventListener('input', function(){
+    noteDirty = true;
     if(noteTimer) clearTimeout(noteTimer);
     noteTimer = setTimeout(saveNote, 300);
     setNoteState('저장 중…', false);
   });
   noteInput.addEventListener('blur', function(){
     if(noteTimer) saveNote();
+    if(noteDirty && noteInput.value.trim()){ noteDirty = false; maybeShowCta('note'); }
   });
   noteInput.addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); noteInput.blur(); }
@@ -945,7 +1041,6 @@ input::placeholder{color:#5B6A80;opacity:1}
     var deferredPrompt = null, lastFocus = null;
 
     if(isStandalone){
-      if(row) row.hidden = true;
       if(openBtn) openBtn.hidden = true;
       if(back) back.hidden = true;
     }
@@ -1057,7 +1152,6 @@ input::placeholder{color:#5B6A80;opacity:1}
       }
     });
     window.addEventListener('appinstalled', function(){
-      if(row) row.hidden = true;
       if(openBtn) openBtn.hidden = true;
       if(back) back.hidden = true;
     });
@@ -1155,6 +1249,245 @@ input::placeholder{color:#5B6A80;opacity:1}
   });
 
   /* =========================================================
+     토스트 · 한 줄 복사 공통 (웹 전용)
+     ========================================================= */
+  var toastEl = $('#toast'), toastTimer = null, toastHideTimer = null;
+  function showToast(msg, ms){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if(toastHideTimer){ clearTimeout(toastHideTimer); toastHideTimer = null; }
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+      toastHideTimer = setTimeout(function(){ toastEl.hidden = true; toastHideTimer = null; }, 200);
+    }, ms || 2200);
+  }
+  function legacyCopyText(txt){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(txt, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(legacyCopyText(txt)); });
+    } else {
+      done(legacyCopyText(txt));
+    }
+  }
+
+  /* ---------- 오늘 30P 한 줄 복사 (단톡방 공유용) ---------- */
+  var SHARE_APP_URL = 'https://rerbcz.github.io/30p/';
+  function shareLine(){
+    var ds = dsOf(new Date());
+    var total = todaySt ? todaySt.total : 0;
+    var head;
+    if(total >= PT_DAY) head = '30P 달성 완료!';
+    else if(total > 0) head = '오늘 ' + total + 'P 기록 중!';
+    else head = '오늘 30P 도전 시작!';
+    return ds + ' | ' + head + ' (김단장 30P 일마감 앱 ' + SHARE_APP_URL + ')';
+  }
+  var shareBtn = $('#share-btn'), shareTimer = null;
+  if(shareBtn) shareBtn.addEventListener('click', function(){
+    copyText(shareLine(), function(ok){
+      if(ok){
+        showToast('복사됐어요! 단톡방에 붙여넣기 하세요', 2200);
+        shareBtn.classList.add('is-copied');
+        if(shareTimer) clearTimeout(shareTimer);
+        shareTimer = setTimeout(function(){ shareBtn.classList.remove('is-copied'); shareTimer = null; }, 1600);
+      } else {
+        showToast('복사가 안 됐어요. 잠시 후 다시 눌러 주세요', 3200);
+      }
+    });
+  });
+
+  /* =========================================================
+     달성 순간 CTA (30P 달성 · 일마감 저장 직후 · 하루 1회)
+     ========================================================= */
+  var CTA_SEEN_KEY = 'cta_seen_day';
+  var ctaBack = $('#cta-back'), ctaClose = $('#cta-close'), ctaSheet = $('#cta-sheet'), ctaLastFocus = null;
+  function openCta(){
+    if(!ctaBack || !ctaBack.hidden) return;
+    ctaLastFocus = document.activeElement;
+    ctaBack.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try{ ctaSheet.focus(); }catch(e){}
+  }
+  function closeCta(){
+    if(!ctaBack || ctaBack.hidden) return;
+    ctaBack.hidden = true;
+    document.body.style.overflow = '';
+    if(ctaLastFocus && typeof ctaLastFocus.focus === 'function'){ try{ ctaLastFocus.focus(); }catch(e){} }
+  }
+  function maybeShowCta(kind){
+    var ds = todayDs || dsOf(new Date());
+    if(store.get(CTA_SEEN_KEY) === ds) return;
+    if(!ctaBack || !ctaBack.hidden) return;
+    var k = $('#cta-kicker'), bg = $('#cta-badge');
+    if(k) k.textContent = kind === 'score' ? '오늘 30P 달성!' : '일마감 한 줄 반성 저장';
+    if(bg) bg.textContent = kind === 'score' ? '🎯' : '🌙';
+    store.set(CTA_SEEN_KEY, ds);
+    openCta();
+  }
+  if(ctaClose) ctaClose.addEventListener('click', closeCta);
+  if(ctaBack) ctaBack.addEventListener('click', function(e){ if(e.target === ctaBack) closeCta(); });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.key === 'Esc') && ctaBack && !ctaBack.hidden) closeCta();
+  });
+
+  /* =========================================================
+     기록 백업 · 복원 (localStorage 30P 데이터 전체 · JSON, 웹 전용)
+     ========================================================= */
+  var BACKUP_APP = '30p', BACKUP_VER = 1, BACKUP_MAX = 512 * 1024;
+  var RE_DS = /^\d{4}-\d{2}-\d{2}$/;
+  var bakInput = $('#backup-file'), bakSave = $('#backup-save'), bakRestore = $('#backup-restore');
+  var restoreBack = $('#restore-back'), restoreOk = $('#restore-ok'), restoreCancel = $('#restore-cancel');
+  var restoreLastFocus = null, pendingBackup = null;
+
+  function backupKind(k){
+    if(k === 'declare_name' || k === 'item_labels_v1') return 'meta';
+    if(k.indexOf('pt_') === 0 && RE_DS.test(k.slice(3))) return 'pt';
+    if(k.indexOf('note_') === 0 && RE_DS.test(k.slice(5))) return 'note';
+    return '';
+  }
+  function lsKeys(){
+    var keys = [];
+    try{ for(var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); }catch(e){}
+    return keys.sort();
+  }
+  function backupData(){
+    var data = {}, counts = { days:0, notes:0, labels:0 };
+    lsKeys().forEach(function(k){
+      var kind = backupKind(k);
+      if(!kind) return;
+      var v = store.get(k);
+      if(v === null || v === undefined || v === '') return;
+      if(kind === 'pt'){
+        try{ var o = JSON.parse(v); if(!o || typeof o !== 'object' || Array.isArray(o)) return; }catch(e){ return; }
+        counts.days++;
+      } else if(kind === 'note'){
+        counts.notes++;
+      } else if(k === 'item_labels_v1'){
+        try{ var l = JSON.parse(v); counts.labels = Object.keys(l).length; }catch(e){ return; }
+      }
+      data[k] = v;
+    });
+    return { data:data, counts:counts };
+  }
+  function exportBackup(){
+    var got = backupData();
+    var payload = { app: BACKUP_APP, name: '김단장 · 2027 월천 챌린지', version: BACKUP_VER, exportedAt: new Date().toISOString(), data: got.data };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = '30p_backup_' + dsOf(new Date()) + '.json'; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    try{ a.click(); }catch(e){}
+    document.body.removeChild(a);
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 3000);
+    showToast('백업 파일을 저장했어요 · 기록 ' + got.counts.days + '일', 2600);
+  }
+  function validateBackup(obj){
+    if(!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok:false, msg:'백업 파일이 아니에요 · 30P 백업 JSON을 골라 주세요' };
+    if(obj.app !== BACKUP_APP) return { ok:false, msg:'30P 백업 파일이 아니에요 · app 값이 30p가 아니에요' };
+    if(!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) return { ok:false, msg:'백업 내용이 비어 있어요 · 파일을 다시 확인해 주세요' };
+    var data = {}, counts = { days:0, notes:0, labels:0 };
+    var keys = Object.keys(obj.data);
+    for(var i = 0; i < keys.length; i++){
+      var k = keys[i], kind = backupKind(k), v = obj.data[k];
+      if(!kind) continue;
+      if(typeof v !== 'string') return { ok:false, msg:'백업 파일이 손상됐어요 · ' + k + ' 값 형식이 달라요' };
+      if(kind === 'pt'){
+        var o;
+        try{ o = JSON.parse(v); }catch(e){ return { ok:false, msg:'백업 파일이 손상됐어요 · ' + k + ' 기록을 읽을 수 없어요' }; }
+        if(!o || typeof o !== 'object' || Array.isArray(o)) return { ok:false, msg:'백업 파일이 손상됐어요 · ' + k + ' 기록 형식이 달라요' };
+        var bad = PT_ITEMS.some(function(it){ return o[it.k] !== undefined && !(typeof o[it.k] === 'number' && isFinite(o[it.k]) && o[it.k] >= 0 && o[it.k] <= 99); });
+        if(bad) return { ok:false, msg:'백업 파일이 손상됐어요 · ' + k + ' 점수 값이 올바르지 않아요' };
+        counts.days++;
+      } else if(kind === 'note'){
+        if(v.length > 500) return { ok:false, msg:'백업 파일이 손상됐어요 · ' + k + ' 반성이 너무 길어요' };
+        counts.notes++;
+      } else if(k === 'item_labels_v1'){
+        var l;
+        try{ l = JSON.parse(v); }catch(e){ return { ok:false, msg:'백업 파일이 손상됐어요 · 커스텀 항목을 읽을 수 없어요' }; }
+        if(!l || typeof l !== 'object') return { ok:false, msg:'백업 파일이 손상됐어요 · 커스텀 항목 형식이 달라요' };
+        counts.labels = Object.keys(l).length;
+      } else if(k === 'declare_name'){
+        if(v.length > 24) return { ok:false, msg:'백업 파일이 손상됐어요 · 이름이 너무 길어요' };
+      }
+      data[k] = v;
+    }
+    if(!Object.keys(data).length) return { ok:false, msg:'복원할 30P 기록이 없는 백업 파일이에요' };
+    return { ok:true, data:data, counts:counts };
+  }
+  function openRestore(){
+    if(!restoreBack) return;
+    restoreLastFocus = document.activeElement;
+    restoreBack.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try{ restoreCancel.focus(); }catch(e){}
+  }
+  function closeRestore(){
+    if(!restoreBack || restoreBack.hidden) return;
+    restoreBack.hidden = true;
+    document.body.style.overflow = '';
+    pendingBackup = null;
+    if(restoreLastFocus && typeof restoreLastFocus.focus === 'function'){ try{ restoreLastFocus.focus(); }catch(e){} }
+  }
+  function applyRestore(){
+    if(!pendingBackup) return;
+    var bk = pendingBackup;
+    lsKeys().forEach(function(k){ if(backupKind(k)) store.del(k); });
+    Object.keys(bk.data).forEach(function(k){ store.set(k, bk.data[k]); });
+    loadItemLabels();
+    loadDecl();
+    renderDecl();
+    initDay();
+    renderReview();
+    closeRestore();
+    showToast('백업을 복원했어요 · 기록 ' + bk.counts.days + '일', 2600);
+  }
+  if(bakSave) bakSave.addEventListener('click', exportBackup);
+  if(bakRestore && bakInput) bakRestore.addEventListener('click', function(){ bakInput.click(); });
+  if(bakInput) bakInput.addEventListener('change', function(){
+    var f = (bakInput.files && bakInput.files[0]) || null;
+    bakInput.value = '';
+    if(!f) return;
+    if(f.size > BACKUP_MAX){ showToast('파일이 너무 커요 · 500KB 이하 백업 파일을 골라 주세요', 3200); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var obj;
+      try{ obj = JSON.parse(String(reader.result)); }catch(e){
+        showToast('잘못된 JSON 파일이에요 · 30P 백업 파일을 골라 주세요', 3400);
+        return;
+      }
+      var r = validateBackup(obj);
+      if(!r.ok){ showToast(r.msg, 3600); return; }
+      pendingBackup = r;
+      var lead = $('#restore-lead');
+      if(lead) lead.textContent = '기록 ' + r.counts.days + '일, 반성 ' + r.counts.notes + '개, 커스텀 항목 ' + r.counts.labels + '개';
+      openRestore();
+    };
+    reader.onerror = function(){ showToast('백업 파일을 읽지 못했어요 · 다시 시도해 주세요', 3200); };
+    try{ reader.readAsText(f, 'utf-8'); }catch(e){ showToast('백업 파일을 읽지 못했어요 · 다시 시도해 주세요', 3200); }
+  });
+  if(restoreOk) restoreOk.addEventListener('click', applyRestore);
+  if(restoreCancel) restoreCancel.addEventListener('click', closeRestore);
+  if(restoreBack) restoreBack.addEventListener('click', function(e){ if(e.target === restoreBack) closeRestore(); });
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Escape' || e.key === 'Esc') && restoreBack && !restoreBack.hidden) closeRestore();
+  });
+
+  /* =========================================================
      초기화
      ========================================================= */
   function initDay(){
@@ -1242,6 +1575,10 @@ input::placeholder{color:#5B6A80;opacity:1}
   }
   var cb=document.getElementById('course-banner');
   if(cb){ cb.addEventListener('click', function(){ tSend('click_course'); }); }
+  var cc=document.getElementById('cta-course');
+  if(cc){ cc.addEventListener('click', function(){ tSend('click_course'); }); }
+  var cp=document.getElementById('cta-pdf');
+  if(cp){ cp.addEventListener('click', function(){ tSend('click_pdf'); }); }
 })();
 </script>
 </body>
